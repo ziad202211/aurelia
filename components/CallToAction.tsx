@@ -49,21 +49,22 @@ export default function CallToAction() {
         
         {/* Background Image Strip */}
         <div 
-          className="absolute z-0 w-[40%] md:w-[25%] h-[70vh] flex items-center justify-center overflow-hidden"
+          className="absolute z-0 w-full md:w-[35%] lg:w-[25%] h-full md:h-[70vh] flex items-center justify-center overflow-hidden"
           style={{ clipPath: imageClipPath }}
         >
            <Image
-             src="/assets/wwe.jpg"
-             alt="Luxury Property"
+             src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2000&auto=format&fit=crop"
+             alt="Modern Luxury Home"
              fill
+             sizes="(max-width: 768px) 100vw, 50vw"
              className="object-cover"
              style={{ transform: `scale(${imageScale})` }}
            />
-           <div className="absolute inset-0 bg-black/30" />
+           <div className="absolute inset-0 bg-black/40 md:bg-black/30" />
         </div>
 
         {/* Animated Text Container */}
-        <div className="relative z-10 max-w-5xl px-4 text-center mix-blend-difference md:mix-blend-normal">
+        <div className="relative z-10 max-w-5xl px-4 text-center">
           <h2 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-serif leading-snug tracking-tight" style={{ fontFamily: '"Times New Roman", Times, serif' }}>
             {words.map((word, i) => {
               // Sequentially light up words between progress 0.2 and 0.8

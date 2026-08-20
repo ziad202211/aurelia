@@ -35,6 +35,7 @@ export default function ProjectSlide({
             alt={title}
             fill
             priority
+            sizes="100vw"
             className="object-cover opacity-80"
           />
         ) : (
@@ -48,10 +49,10 @@ export default function ProjectSlide({
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
       </div>
 
-      <div className="w-full px-6 pb-10 md:px-12 md:pb-12 lg:px-20 lg:pb-16 flex flex-col justify-end h-full">
+      <div className="w-full px-4 sm:px-6 pb-8 sm:pb-10 md:px-12 md:pb-12 lg:px-20 lg:pb-16 flex flex-col justify-end h-full">
         <div className="max-w-5xl mb-6 lg:mb-10">
           <h2 
-            className="text-4xl md:text-5xl lg:text-7xl font-serif mb-3 lg:mb-5 tracking-tight"
+            className="text-4xl sm:text-5xl md:text-5xl lg:text-7xl font-serif mb-3 lg:mb-5 tracking-tight"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             {title}
@@ -61,19 +62,19 @@ export default function ProjectSlide({
           </p>
         </div>
 
-        <div className="w-full border-t border-white/20 pt-6 md:pt-8 flex flex-col md:flex-row md:items-center justify-between gap-8 md:gap-6 text-[10px] md:text-xs lg:text-sm tracking-widest uppercase">
-          <div className="flex flex-wrap gap-8 md:gap-16 lg:gap-24">
-            <div className="flex flex-col gap-2">
+        <div className="w-full border-t border-white/20 pt-6 md:pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-6 text-[10px] md:text-xs lg:text-sm tracking-widest uppercase">
+          <div className="flex flex-wrap gap-6 md:gap-16 lg:gap-24 w-full md:w-auto">
+            <div className="flex flex-col gap-1 sm:gap-2 w-[45%] md:w-auto">
               <span className="text-gray-400 font-semibold">Location</span>
-              <span className="font-medium text-white">{location}</span>
+              <span className="font-medium text-white truncate">{location}</span>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1 sm:gap-2 w-[45%] md:w-auto">
               <span className="text-gray-400 font-semibold">Duration</span>
-              <span className="font-medium text-white">{duration}</span>
+              <span className="font-medium text-white truncate">{duration}</span>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1 sm:gap-2 w-[45%] md:w-auto">
               <span className="text-gray-400 font-semibold">Delivered</span>
-              <span className="font-medium text-white">{delivered}</span>
+              <span className="font-medium text-white truncate">{delivered}</span>
             </div>
           </div>
           

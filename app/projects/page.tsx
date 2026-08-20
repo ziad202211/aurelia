@@ -18,7 +18,7 @@ const projects = [
     location: "Shoreditch, London EC2",
     duration: "26 Months",
     delivered: "306 Units",
-    imageSrc: "/assets/webaliser-_TPTXZd9mOo-unsplash.jpg",
+    imageSrc: "/assets/don-kaveen-4LLHJHyXQVk-unsplash.jpg",
   },
   {
     id: "aurelia-estates",
@@ -27,7 +27,7 @@ const projects = [
     location: "Mayfair, London W1",
     duration: "18 Months",
     delivered: "45 Luxury Units",
-    imageSrc: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=2000",
+    imageSrc: "/assets/willian-reis-I_gbBAizhNs-unsplash.jpg",
   },
   {
     id: "the-pinnacle",
@@ -36,7 +36,7 @@ const projects = [
     location: "Canary Wharf, London E14",
     duration: "36 Months",
     delivered: "520 Units",
-    imageSrc: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000",
+    imageSrc: "/assets/webaliser-_TPTXZd9mOo-unsplash.jpg",
   }
 ];
 

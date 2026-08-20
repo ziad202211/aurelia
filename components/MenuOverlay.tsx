@@ -29,7 +29,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
   if (!shouldRender) return null;
 
   const menuData = [
-    { name: "PROJECT", img1: "/assets/executive-room.jpg", img2: "/assets/deluxe-room.jpg" },
+    { name: "PROJECTS", img1: "/assets/executive-room.jpg", img2: "/assets/deluxe-room.jpg" },
     { name: "VILLAS", img1: "/assets/wwe.jpg", img2: "/assets/executive-room.jpg" },
     { name: "GALLERY", img1: "/assets/deluxe-room.jpg", img2: "/assets/minh-pham-OtXADkUh3-I-unsplash.jpg" },
     { name: "PARTNERS", img1: "/assets/video-poster.jpg", img2: "/assets/wwe.jpg" },
@@ -45,28 +45,28 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       }`}
     >
       {/* Menu Header */}
-      <header className="w-full flex items-center justify-between px-10 py-8">
+      <header className="w-full flex items-center justify-between px-4 md:px-10 py-4 md:py-8">
         {/* Left - Languages */}
-        <div className="flex gap-4 text-xs uppercase tracking-widest font-sans text-[#a2b9ce]">
+        <div className="hidden sm:flex gap-4 text-xs uppercase tracking-widest font-sans text-[#a2b9ce]">
           <button className="hover:text-white transition-colors">/ en</button>
           <button className="hover:text-white transition-colors">/ ar</button>
         </div>
 
         {/* Center - Logo */}
         <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center pointer-events-none">
-          <span className="text-xl sm:text-2xl tracking-[0.3em] font-semibold uppercase">
+          <span className="text-lg md:text-xl sm:text-2xl tracking-[0.3em] font-semibold uppercase">
             Aurelia
           </span>
-          <span className="text-[0.6rem] tracking-[0.4em] uppercase mt-1 opacity-70">
+          <span className="text-[0.5rem] md:text-[0.6rem] tracking-[0.4em] uppercase mt-1 opacity-70">
             Estates
           </span>
         </div>
 
         {/* Right - Close Button */}
-        <div className="flex items-center gap-8 text-xs sm:text-sm uppercase tracking-widest font-sans opacity-90">
+        <div className="flex items-center gap-4 md:gap-8 text-xs sm:text-sm uppercase tracking-widest font-sans opacity-90">
           <button
             onClick={onClose}
-            className="flex items-center gap-4 bg-white/5 border border-white/10 text-white px-6 py-3 rounded-full hover:bg-white/10 transition-colors shadow-lg"
+            className="flex items-center gap-2 md:gap-4 bg-white/5 border border-white/10 text-white px-4 py-2 md:px-6 md:py-3 rounded-full hover:bg-white/10 transition-colors shadow-lg"
           >
             <span className="text-sm font-light w-4 flex justify-center">✕</span>
             <span className="text-xs font-semibold">close</span>
@@ -75,7 +75,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       </header>
 
       {/* Menu Content */}
-      <div className="flex-1 flex w-full max-w-[1400px] mx-auto px-10 pt-10 pb-12">
+      <div className="flex-1 flex w-full max-w-[1400px] mx-auto px-4 md:px-10 pt-10 pb-12">
         
         {/* Left Image Panel */}
         <div className="hidden lg:flex w-[35%] relative items-center justify-center">
@@ -86,6 +86,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 src={currentHoverData.img2} 
                 alt="" 
                 fill 
+                sizes="(max-width: 1024px) 100vw, 35vw"
                 className="object-cover" 
               />
             </div>
@@ -95,6 +96,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 src={currentHoverData.img1} 
                 alt="" 
                 fill 
+                sizes="(max-width: 1024px) 100vw, 35vw"
                 className="object-cover" 
               />
             </div>
@@ -102,18 +104,18 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
         </div>
 
         {/* Center Links */}
-        <nav className="flex-1 flex flex-col justify-center items-start lg:pl-24 gap-4 sm:gap-6">
+        <nav className="flex-1 flex flex-col justify-center items-center lg:items-start lg:pl-24 gap-6 sm:gap-6 w-full">
           {menuData.map((item, index) => (
             <div 
               key={item.name} 
-              className="overflow-hidden py-1"
+              className="overflow-hidden py-1 w-full flex justify-center lg:justify-start"
               onMouseEnter={() => setHoveredLink(item.name)}
               onMouseLeave={() => setHoveredLink(null)}
             >
               <Link
-                href={`#${item.name.toLowerCase()}`}
+                href={`/${item.name.toLowerCase()}`}
                 onClick={onClose}
-                className="menu-link-item block text-4xl md:text-5xl lg:text-[4rem] font-serif font-light text-white transition-colors duration-300"
+                className="menu-link-item block text-4xl sm:text-5xl lg:text-[4rem] font-serif font-light text-white transition-colors duration-300 text-center lg:text-left"
                 style={{ 
                   transitionDelay: isOpen ? `${0.3 + index * 0.05}s` : "0s" 
                 }}

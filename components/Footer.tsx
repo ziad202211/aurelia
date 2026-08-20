@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-white text-[#1a1a1a] py-16 px-10 border-t border-gray-100">
+    <footer className="w-full bg-white text-[#1a1a1a] py-10 md:py-16 px-4 md:px-10 border-t border-gray-100">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
         
         {/* Logo */}

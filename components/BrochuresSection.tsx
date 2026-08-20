@@ -5,7 +5,7 @@ export default function BrochuresSection() {
     <section className="w-full bg-white flex flex-col lg:flex-row min-h-[70vh]">
 
       {/* Left Side: Edge-to-Edge Image */}
-      <div className="w-full lg:w-1/2 relative min-h-[400px] lg:min-h-full pt-10">
+      <div className="w-full lg:w-1/2 relative min-h-[300px] md:min-h-[400px] lg:min-h-full">
         <Image
           src="/assets/irvin-zheng-G-tcMmAGIno-unsplash.jpg"
           alt="Luxury Villa Interior"
@@ -18,7 +18,7 @@ export default function BrochuresSection() {
       </div>
 
       {/* Right Side: Editorial Content */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center px-10 py-20 lg:p-24 xl:p-32 bg-white">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center px-6 py-12 md:px-10 md:py-20 lg:p-24 xl:p-32 bg-white">
 
         {/* Accent Subtitle */}
         <div className="flex items-center gap-4 mb-6">
@@ -29,8 +29,8 @@ export default function BrochuresSection() {
         </div>
 
         {/* Main Title */}
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#1a1a1a] leading-tight mb-8">
-          Discover <br />
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#1a1a1a] leading-tight mb-6 md:mb-8">
+          Discover <br className="hidden sm:block" />
           Aurelia Estates
         </h2>
 

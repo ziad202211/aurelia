@@ -24,16 +24,16 @@ export default function VideoSection() {
   };
 
   return (
-    <section className="flex w-full h-[60vh] md:h-[75vh] lg:h-[85vh] bg-[#0c1524] items-center">
+    <section className="flex w-full overflow-hidden h-[60vh] md:h-[75vh] lg:h-[85vh] bg-[#0c1524] items-center">
       {/* Left Sidebar Panel (Brand Identity Dark Blue) */}
-      <div className="w-[20%] sm:w-[15%] md:w-[10%] lg:w-[10%] flex items-end justify-center pb-12 sm:pb-16 lg:pb-24 z-10">
+      <div className="w-16 sm:w-20 md:w-24 lg:w-28 flex-shrink-0 flex items-end justify-center pb-8 sm:pb-12 md:pb-16 lg:pb-24 z-10">
         <button className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 hover:bg-white/10 transition-colors text-white">
           <span className="text-sm font-light">↓</span>
         </button>
       </div>
 
       {/* Video / Poster Area */}
-      <div className="relative w-[80%] sm:w-[80%] md:w-[85%] lg:w-[85%] h-[90%] bg-black rounded-l-3xl overflow-hidden shadow-2xl">
+      <div className="relative flex-1 min-w-0 h-[90%] bg-black rounded-l-3xl md:rounded-l-[3rem] overflow-hidden shadow-2xl">
         <video
           ref={videoRef}
           src="/assets/14777099_3840_2160_25fps.mp4"

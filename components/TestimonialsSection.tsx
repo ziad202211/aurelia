@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
   }, []);
 
   return (
-    <section className="relative w-full bg-[#0c1524] py-32 overflow-hidden flex flex-col items-center justify-center min-h-[60vh]">
+    <section className="relative w-full bg-[#0c1524] py-16 md:py-32 overflow-hidden flex flex-col items-center justify-center min-h-[60vh]">
       
       {/* Background Subtle Quote Marks */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-6xl flex justify-between px-10 pointer-events-none opacity-5">
@@ -72,7 +72,7 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Pagination Dots */}
-        <div className="flex justify-center gap-4 mt-40">
+        <div className="flex justify-center gap-4 mt-40 md:mt-60">
           {testimonials.map((_, index) => (
             <button
               key={index}
