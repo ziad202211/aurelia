@@ -1,0 +1,209 @@
+"use client";
+
+import Image from "next/image";
+import { useState, FormEvent } from "react";
+import { useLocale } from "@/lib/i18n";
+import { SITE_CONTACT } from "@/lib/site-data";
+
+interface ContactSectionProps {
+  variant?: "home" | "page";
+}
+
+export default function ContactSection({ variant = "home" }: ContactSectionProps) {
+  const { locale, t } = useLocale();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const isPage = variant === "page";
+  const formCopy = isPage ? t.contactPage : t.home.contact;
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
+    setSubmitted(true);
+  };
+
+  return (
+    <section
+      id="contact"
+      className={`relative w-full overflow-hidden bg-[#0d0a08] text-[#F2EFE9] flex items-center ${
+        isPage
+          ? "min-h-screen pt-32 pb-20 md:pt-36 md:pb-24"
+          : "py-24 md:py-32"
+      }`}
+    >
+      {/* Background Image */}
+      <Image
+        src="/images/contact.jpg"
+        alt="Al-Saqr Contracting Engineering Team"
+        fill
+        sizes="100vw"
+        className="object-cover"
+        priority={isPage}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a08]/80 via-[#0d0a08]/65 to-[#0d0a08]/75" />
+
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column: Massive Heading & Direct Contact Details */}
+          <div className="lg:col-span-6 flex flex-col">
+            <h1 className="font-owners font-extrabold uppercase tracking-tight text-[#F2EFE9] leading-[0.88] text-6xl sm:text-7xl lg:text-[6.25rem] xl:text-[7rem]">
+              {locale === "en" ? (
+                <>
+                  <span className="block">GET IN</span>
+                  <span className="block">TOUCH</span>
+                </>
+              ) : (
+                formCopy.heading
+              )}
+            </h1>
+
+            <p className="mt-8 mb-14 text-base md:text-lg text-[#E3DED6]/80 font-normal">
+              {formCopy.subtitle}
+            </p>
+
+            {/* Address */}
+            <div className="mb-10">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#747F89] mb-2.5">
+                {t.contactInfo.addressLabel}
+              </h2>
+              <p className="text-sm md:text-[15px] text-[#F2EFE9] leading-relaxed">
+                {t.contactInfo.address}
+              </p>
+            </div>
+
+            {/* Phones & Email side by side */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#747F89] mb-2.5">
+                  {t.contactInfo.phonesLabel}
+                </h2>
+                <div className="flex flex-col gap-1.5" dir="ltr">
+                  {SITE_CONTACT.phones.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      className="text-sm md:text-[15px] text-[#F2EFE9] hover:text-[#B8D5E0] transition-colors w-fit"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#747F89] mb-2.5">
+                  {t.contactInfo.emailLabel}
+                </h2>
+                <a
+                  href={`mailto:${SITE_CONTACT.email}`}
+                  className="text-sm md:text-[15px] text-[#F2EFE9] hover:text-[#B8D5E0] transition-colors break-all"
+                >
+                  {SITE_CONTACT.email}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Frosted Transparent Underline Form */}
+          <div className="lg:col-span-6 flex lg:justify-end">
+            <div className="w-full max-w-[460px] border border-white/15 bg-[#0d0a08]/45 backdrop-blur-md p-7 sm:p-9">
+              {submitted ? (
+                <div className="py-10 text-center flex flex-col items-center gap-5">
+                  <div className="h-14 w-14 bg-[#1A4EA2] flex items-center justify-center text-white text-2xl font-bold">
+                    ✓
+                  </div>
+                  <h3 className="font-owners text-2xl md:text-3xl font-bold text-[#F2EFE9]">
+                    {t.home.contact.submittedTitle}
+                  </h3>
+                  <p className="text-sm md:text-base text-[#E3DED6]/80 max-w-md">
+                    {t.home.contact.submittedMessage}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setName("");
+                      setEmail("");
+                      setMessage("");
+                    }}
+                    className="mt-2 bg-[#F2EFE9] px-7 py-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0d0a08] hover:bg-[#1A4EA2] hover:text-white transition-colors cursor-pointer"
+                  >
+                    {t.home.contact.sendAnother}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                  <div>
+                    <label
+                      htmlFor={`name-${variant}`}
+                      className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2EFE9] mb-1.5"
+                    >
+                      {formCopy.nameLabel}
+                    </label>
+                    <input
+                      id={`name-${variant}`}
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={formCopy.namePlaceholder}
+                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={`email-${variant}`}
+                      className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2EFE9] mb-1.5"
+                    >
+                      {formCopy.emailLabel}
+                    </label>
+                    <input
+                      id={`email-${variant}`}
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={formCopy.emailPlaceholder}
+                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={`message-${variant}`}
+                      className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2EFE9] mb-1.5"
+                    >
+                      {formCopy.messageLabel}
+                    </label>
+                    <textarea
+                      id={`message-${variant}`}
+                      rows={3}
+                      required={isPage}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={formCopy.messagePlaceholder}
+                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors resize-none"
+                    />
+                  </div>
+
+                  <div className="pt-1">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center bg-[#F2EFE9] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0d0a08] hover:bg-[#1A4EA2] hover:text-white transition-colors cursor-pointer"
+                    >
+                      {formCopy.submit}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,79 +1,113 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-
-let isFirstMount = true;
+import Link from "next/link";
+import { useLocale } from "@/lib/i18n";
 
 export default function Hero() {
-  const animatedText = "THE CONCEPT OF LUXURY";
-  const words = animatedText.split(" ");
+  const { locale, t } = useLocale();
 
-  const [baseDelay] = useState(() => isFirstMount ? 1.2 : 0);
-
-  useEffect(() => {
-    isFirstMount = false;
-  }, []);
+  const line1Words = t.home.hero.line1.split(" ");
+  const line2Words = t.home.hero.line2.split(" ");
 
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#0d0a08]">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/wwe.jpg"
-          alt="Aurelia Estates Luxury Villa"
+          src="/main.jpg"
+          alt="Al-Saqr Contracting Construction Site"
           fill
           priority
           sizes="100vw"
-          className="object-cover" 
+          className="object-cover scale-[1.02]"
         />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-[#0c1524]/40" />
+        {/* Deep Charcoal Architectural Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a08]/80 via-[#0d0a08]/55 to-[#0d0a08]/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0d0a08_90%)] opacity-60" />
       </div>
 
-      {/* Animated Text */}
-      <div className="relative z-10 text-center text-white px-2 sm:px-4 w-full max-w-7xl mx-auto flex flex-wrap justify-center gap-x-[2vw] md:gap-x-[3vw] lg:gap-x-12">
-        {words.map((word, wordIndex) => (
-          <span key={wordIndex} className="hero-title-word">
-            {word.split("").map((char, charIndex) => {
-              // Stagger delay based on character index
-              // Add a base delay only on the first load to wait for the splash screen
-              const delay = baseDelay + wordIndex * 0.19 + charIndex * 0.09;
-              return (
-                <span
-                  key={charIndex}
-                  className="hero-title-char text-[14vw] sm:text-[12vw] lg:text-[8rem] xl:text-[10rem] font-light font-serif tracking-tight"
-                  style={{ 
-                    animationDelay: `${delay}s`,
-                    fontFamily: '"Times New Roman", Times, serif'
-                  }}
-                >
-                  {char}
-                </span>
-              );
-            })}
+      {/* Main Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pt-24 pb-20 flex flex-col items-center text-center">
+        {/* Display Headline */}
+        <h1 className="font-display font-bold tracking-tight leading-[0.95] uppercase">
+          {/* Line 1 */}
+          <span className="block text-[13vw] sm:text-[10vw] lg:text-[7.5rem] xl:text-[8.5rem] text-[#F2EFE9]">
+            {locale === "ar"
+              ? line1Words.map((word, idx) => (
+                  <span key={idx} className="hero-title-word mx-2">
+                    <span
+                      className="hero-title-char"
+                      style={{ animationDelay: `${0.15 + idx * 0.12}s` }}
+                    >
+                      {word}
+                    </span>
+                  </span>
+                ))
+              : line1Words.map((word, wordIdx) => (
+                  <span key={wordIdx} className="hero-title-word mx-1 md:mx-2">
+                    {word.split("").map((char, charIdx) => (
+                      <span
+                        key={charIdx}
+                        className="hero-title-char"
+                        style={{
+                          animationDelay: `${0.15 + wordIdx * 0.14 + charIdx * 0.04}s`,
+                        }}
+                      >
+                        {char}
+                      </span>
+                    ))}
+                  </span>
+                ))}
           </span>
-        ))}
-      </div>
 
-      {/* Scroll Down Indicator */}
-      <div className="absolute bottom-6 left-4 md:bottom-10 md:left-10 z-20">
-        <button className="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/30 flex items-center justify-center text-white font-light text-lg md:text-xl hover:bg-white/10 transition-colors">
-          &#8595;
-        </button>
-      </div>
+          {/* Line 2 (Brand Primary Blue #1A4EA2) */}
+          <span className="block mt-2 text-[11vw] sm:text-[8.5vw] lg:text-[6.2rem] xl:text-[7.2rem] text-[#1A4EA2] drop-shadow-[0_6px_30px_rgba(26,78,162,0.45)]">
+            {locale === "ar"
+              ? line2Words.map((word, idx) => (
+                  <span key={idx} className="hero-title-word mx-2">
+                    <span
+                      className="hero-title-char"
+                      style={{ animationDelay: `${0.4 + idx * 0.12}s` }}
+                    >
+                      {word}
+                    </span>
+                  </span>
+                ))
+              : line2Words.map((word, wordIdx) => (
+                  <span key={wordIdx} className="hero-title-word mx-1.5 md:mx-2.5">
+                    {word.split("").map((char, charIdx) => (
+                      <span
+                        key={charIdx}
+                        className="hero-title-char"
+                        style={{
+                          animationDelay: `${0.42 + wordIdx * 0.12 + charIdx * 0.03}s`,
+                        }}
+                      >
+                        {char}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+          </span>
+        </h1>
 
-      {/* Pagination Dots */}
-      <div className="absolute bottom-10 right-4 md:bottom-14 md:right-10 z-20 flex gap-2 md:gap-4">
-        {[0, 1, 2, 3, 4].map((dot) => (
-          <button
-            key={dot}
-            className={`w-2 h-2 rounded-full ${
-              dot === 0 ? "bg-white shadow-[0_0_10px_white]" : "bg-white/40"
-            } hover:bg-white transition-colors`}
-            aria-label={`Go to slide ${dot + 1}`}
-          />
-        ))}
+        {/* Action Buttons */}
+        <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 bg-[#1A4EA2] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-lg shadow-[#1A4EA2]/30 hover:bg-[#153e82] transition-all"
+          >
+            <span>{t.home.hero.exploreProjects}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 border border-[#F2EFE9]/30 bg-black/35 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2EFE9] backdrop-blur-md hover:border-[#B8D5E0] hover:bg-white/10 transition-all"
+          >
+            <span>{t.home.hero.ourServices}</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

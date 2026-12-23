@@ -1,105 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-blue: #1A4EA2;
+  --brand-sand: #E3DED6;
+  --brand-offwhite: #F2EFE9;
+  --brand-skyline: #B8D5E0;
+  --brand-carbon: #1C1C1C;
+  --brand-charcoal: #0d0a08;
+  --brand-metal: #747F89;
+  --brand-olive: #9E9C86;
+  --background: #0d0a08;
+  --foreground: #F2EFE9;
+  --font-family-owners: 'OWNERS VARIABLE FAMILY', 'Owners', sans-serif;
+  --font-family-sans: 'Modern Sans-Serif', sans-serif;
+  --font-family-arabic: 'Naseem Pro Arabic', 'نسيم برو عربي', var(--font-cairo), 'Cairo', sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sand: var(--brand-sand);
+  --color-brand-offwhite: var(--brand-offwhite);
+  --color-brand-skyline: var(--brand-skyline);
+  --color-brand-carbon: var(--brand-carbon);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-metal: var(--brand-metal);
+  --color-brand-olive: var(--brand-olive);
+  --font-sans: 'Modern Sans-Serif', sans-serif;
+  --font-owners: 'OWNERS VARIABLE FAMILY', 'Owners', sans-serif;
+  --font-display: 'OWNERS VARIABLE FAMILY', 'Owners', sans-serif;
+  --font-arabic: 'Naseem Pro Arabic', 'نسيم برو عربي', var(--font-cairo), 'Cairo', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #0d0a08;
+  color: #F2EFE9;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--brand-charcoal);
+  color: var(--brand-offwhite);
+  font-family: var(--font-family-sans);
+  overflow-x: hidden;
 }
 
-/* Splash Screen Animations */
-.splash-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #0c1524; /* Dark blue matching the screenshot */
-  color: white;
-  transition: opacity 1s ease-in-out, 
-              visibility 1s ease-in-out,
-              transform 1s ease-in-out,
-              filter 1s ease-in-out;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+.font-owners,
+.font-display {
+  font-family: var(--font-family-owners);
 }
 
-.splash-screen.fade-out {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.15); /* Zoom in slightly */
-  filter: blur(10px); /* Cinematic dissolve */
+/* Arabic RTL Typography */
+[dir="rtl"],
+[dir="rtl"] body,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] blockquote,
+[dir="rtl"] .font-owners,
+[dir="rtl"] .font-display,
+[dir="rtl"] .font-sans,
+[dir="rtl"] * {
+  font-family: var(--font-family-arabic);
+  letter-spacing: normal !important;
 }
 
-.splash-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.splash-logo h1 {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 2.5rem;
-  font-weight: 300;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.splash-logo p {
-  font-family: var(--font-geist-sans), sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: #a0aec0;
-  margin: 0;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-/* Hero Section Styles & Animations */
+/* Hero Section Animations */
 .hero-title-word {
   display: inline-block;
   overflow: hidden;
-  padding: 0.1em;
+  padding: 0.05em 0.04em;
 }
 
 .hero-title-char {
   display: inline-block;
-  transform: translateY(110%);
+  transform: translateY(115%);
   opacity: 0;
-  animation: slideUpFadeIn 1s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation: slideUpFadeIn 0.9s cubic-bezier(0.7, 0, 0.3, 1) forwards;
 }
 
 @keyframes slideUpFadeIn {
   0% {
-    transform: translateY(110%);
+    transform: translateY(115%);
     opacity: 0;
   }
   100% {
@@ -108,11 +101,9 @@ body {
   }
 }
 
-/* Animation delays will be set via inline styles in React */
-
 /* Menu Overlay Animations */
 .menu-overlay {
-  transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.3, 1);
   transform: translateY(-100%);
 }
 
@@ -123,10 +114,19 @@ body {
 .menu-link-item {
   transform: translateY(100%);
   opacity: 0;
-  transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.8s ease-out;
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.75s ease-out;
 }
 
 .menu-overlay.open .menu-link-item {
   transform: translateY(0);
   opacity: 1;
+}
+
+/* Custom scrollbar hiding utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

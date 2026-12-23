@@ -1,0 +1,275 @@
+{
+  "brand": {
+    "name": "ALSAQR",
+    "fullName": "Al-Saqr Contracting",
+    "subtitle": "Construction",
+    "since": "Since 2014",
+    "tagline": "A leading specialist in building and construction projects since 2014. Excellence in every structure.",
+    "excellence": "Excellence in Every Structure"
+  },
+  "intro": {
+    "skip": "Skip Intro"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "companyProfile": "Company Profile"
+  },
+  "footer": {
+    "companyTitle": "Company",
+    "aboutUs": "About Us",
+    "projects": "Projects",
+    "services": "Services",
+    "contactTitle": "Contact",
+    "getInTouch": "Get in Touch",
+    "locationTitle": "Location",
+    "copyright": "© 2026 AL-SAQR CONTRACTING. ALL RIGHTS RESERVED.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "mapTitle": "Al Saqr location map",
+    "openMap": "Open in Google Maps"
+  },
+  "contactInfo": {
+    "addressLabel": "Address",
+    "address": "65 Hassan El-Sherif Street - Extension of Hassan El-Maamoun Street - Nasr City - Cairo",
+    "phonesLabel": "Phone Numbers",
+    "emailLabel": "E-mail",
+    "email": "info@alsaqr-co.com"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Al-Saqr Contracting & Supplies — Since 2014",
+      "line1": "PROJECTS",
+      "line2": "DESIGNED TO LAST.",
+      "scrollDown": "Scroll to explore",
+      "exploreProjects": "Explore Projects",
+      "ourServices": "Our Services"
+    },
+    "featured": {
+      "eyebrow": "Selected Works",
+      "part1": "FEATURED",
+      "part2": "PROJECTS",
+      "description": "Explore a selection of our projects across construction, development, infrastructure, and material supply, delivered with quality, precision, and reliability.",
+      "viewAll": "View All Projects",
+      "leftCaption": "Elsewedy University",
+      "leftSub": "Institutional Construction",
+      "rightCaption": "Madinaty Project",
+      "rightSub": "TMG"
+    },
+    "servicesCarousel": {
+      "eyebrow": "Integrated Contracting & Material Supply",
+      "heading": "Built with Precision, Delivered on Schedule.",
+      "description": "We provide integrated contracting and material-supply solutions, combining technical expertise, rigorous quality control, and dependable project delivery.",
+      "cta": "Discover Our Services"
+    },
+    "qualityControl": {
+      "eyebrow": "Al-Saqr Mix & On-Site Laboratories",
+      "title": "Quality Control at Al-Saqr",
+      "description": "Our ready-mix concrete operations combine modern equipment, dedicated laboratories, and rigorous testing procedures to deliver consistent quality and dependable performance.",
+      "cta": "Read More"
+    },
+    "profile": {
+      "eyebrow": "Company Profile",
+      "heading": "Discover Al-Saqr Contracting",
+      "description": "From concept to completion, we combine technical expertise, reliable execution, and rigorous quality control to create lasting value for our clients.",
+      "downloadLabel": "Download Company Profile",
+      "downloadMeta": "PDF Document • Official Portfolio",
+      "exploreAbout": "About Al-Saqr",
+      "exploreAboutMeta": "Our Story, Mission & Vision"
+    },
+    "contact": {
+      "eyebrow": "Start a Conversation",
+      "heading": "GET IN TOUCH",
+      "subtitle": "Let’s Build Your Next Project Together",
+      "nameLabel": "NAME*",
+      "namePlaceholder": "Jane Doe",
+      "emailLabel": "EMAIL*",
+      "emailPlaceholder": "info@company.com",
+      "messageLabel": "MESSAGE",
+      "messagePlaceholder": "Hello!",
+      "submit": "SEND INQUIRY",
+      "submittedTitle": "Inquiry Received",
+      "submittedMessage": "Thank you for reaching out to Al-Saqr Contracting. Our engineering team will get back to you shortly.",
+      "sendAnother": "Send Another Inquiry"
+    }
+  },
+  "about": {
+    "eyebrow": "Who We Are",
+    "overviewHeading": "Al-Saqr for Contracting and Supplies is a leading company specializing in the execution of building, construction, and infrastructure projects from initial planning and design through to final delivery.",
+    "paragraph1": "Our expertise covers residential, commercial, and institutional construction, as well as roads, bridges, and other infrastructure works. We also provide high-quality maintenance and restoration services.",
+    "paragraph2": "Our projects are managed by a team of experienced engineers and technicians who ensure strict adherence to quality standards, technical requirements, safety practices, and approved schedules.",
+    "paragraph3": "With a proven track record dating back to 2014, we deliver integrated and dependable solutions across contracting and construction-material supply.",
+    "tagline": "Excellence in Every Structure",
+    "missionTitle": "Our Mission",
+    "missionText": "To deliver reliable, high-quality contracting, construction, infrastructure, and material-supply solutions through technical expertise, rigorous quality control, effective project management, and a commitment to our clients’ goals and schedules.",
+    "visionTitle": "Our Vision",
+    "visionText": "To be a trusted leader in the construction and contracting sector, recognized for excellence, innovation, reliability, and the lasting value we create in every project.",
+    "quote": "From concept to completion, we combine technical expertise, reliable execution, and rigorous quality control to create lasting value for our clients.",
+    "downloadProfile": "Download Company Profile"
+  },
+  "services": {
+    "heroTitle": "OUR SERVICES",
+    "heroSubtitle": "We provide integrated contracting and material-supply solutions, combining technical expertise, rigorous quality control, and dependable project delivery.",
+    "coreEyebrow": "What We Deliver",
+    "coreHeading": "Core Capabilities",
+    "items": [
+      {
+        "number": "01",
+        "title": "Construction & Contracting",
+        "description": "Residential, commercial, and institutional construction projects delivered with precision and care."
+      },
+      {
+        "number": "02",
+        "title": "Infrastructure",
+        "description": "Roads, bridges, and essential infrastructure works built to meet demanding technical and safety standards."
+      },
+      {
+        "number": "03",
+        "title": "Real Estate Development",
+        "description": "Development and construction of residential communities designed to provide lasting value and better quality of life."
+      },
+      {
+        "number": "04",
+        "title": "Concrete & Material Supply",
+        "description": "Reliable ready-mix concrete and construction-material supply through Al-Saqr Mix."
+      },
+      {
+        "number": "05",
+        "title": "Equipment & Plant Operations",
+        "description": "Efficient operation and management of mixers, pumps, silos, loaders, and batching-plant equipment."
+      },
+      {
+        "number": "06",
+        "title": "Maintenance & Restoration",
+        "description": "Comprehensive maintenance and restoration services for buildings and infrastructure."
+      },
+      {
+        "number": "07",
+        "title": "Project Management & Engineering",
+        "description": "Integrated project management covering planning, design, execution, quality control, and project completion."
+      },
+      {
+        "number": "08",
+        "title": "Quality Control & Testing",
+        "description": "Laboratory testing, material approvals, concrete testing, and equipment calibration to ensure consistent quality throughout."
+      }
+    ],
+    "plant": {
+      "eyebrow": "Al-Saqr Mix",
+      "heading": "Plant Equipment",
+      "description": "Each Al-Saqr Mix plant is equipped with modern, high-capacity machinery to support efficient production and reliable delivery.",
+      "items": [
+        {
+          "stat": "2",
+          "title": "Italian Sicoma Mixers",
+          "description": "120 m³ capacity, 2020 model."
+        },
+        {
+          "stat": "4",
+          "title": "Feeders per Plant",
+          "description": "Separate feeders for Aggregate 1 and 2 and Sand 1 and 2."
+        },
+        {
+          "stat": "2",
+          "title": "Cement Silos",
+          "description": "Two silos per plant, each with a capacity of 370 tons."
+        },
+        {
+          "stat": "2",
+          "title": "Concrete Pumps",
+          "description": "Two high-capacity 47/36 concrete pumps."
+        },
+        {
+          "stat": "10",
+          "title": "Transit Mixer Trucks",
+          "description": "A reliable fleet of 10 mixer trucks for prompt delivery."
+        },
+        {
+          "stat": "✓",
+          "title": "Weighing Systems",
+          "description": "Dedicated sand and aggregate weighing systems at each plant."
+        },
+        {
+          "stat": "66",
+          "title": "Loader",
+          "description": "One heavy-duty 66 loader at each plant."
+        }
+      ]
+    },
+    "qualityPolicy": {
+      "eyebrow": "Standards & Compliance",
+      "heading": "Quality Policy",
+      "description": "At Al-Saqr plants, we apply rigorous quality-control procedures to ensure consistent materials, accurate testing, and high-performance concrete.",
+      "items": [
+        "All material and admixture sources are tested and approved before use.",
+        "Supplied materials undergo regular testing in the plant laboratory, supplemented by testing at accredited facilities affiliated with Assiut University and Sohag University.",
+        "The plant, concrete cube compression-testing machine, and other equipment are calibrated regularly.",
+        "Concrete cubes are tested at accredited facilities, such as Assiut University, to determine compressive strength.",
+        "Each plant has a fully equipped on-site laboratory."
+      ]
+    },
+    "laboratory": {
+      "eyebrow": "On-Site Testing",
+      "heading": "Laboratory Equipment",
+      "description": "Each laboratory is equipped with advanced testing tools and equipment, including:",
+      "items": [
+        "2,000 kN compression-testing machine",
+        "Complete specific-gravity testing apparatus",
+        "More than 200 concrete cubes",
+        "Insulated curing tanks",
+        "Complete density-ring set",
+        "Complete graduated-cylinder set",
+        "Complete slump-test set",
+        "Drying oven",
+        "12-inch and 8-inch sieve sets",
+        "Two digital scales with a 30 kg capacity",
+        "Hydrometers, thermometers, TDS meters, and pH meters",
+        "Additional laboratory equipment"
+      ]
+    }
+  },
+  "projects": {
+    "heroTitle": "OUR PROJECTS",
+    "heroSubtitle": "A showcase of our most prestigious and challenging projects in construction, infrastructure, and real estate development.",
+    "stats": [
+      { "value": "10+", "label": "Years Experience" },
+      { "value": "150+", "label": "Projects Completed" },
+      { "value": "4", "label": "Concrete Plants" },
+      { "value": "100%", "label": "Client Satisfaction" }
+    ],
+    "featuredEyebrow": "Flagship Portfolio",
+    "portfolioHeading": "Complete Project Directory",
+    "filterAll": "All Projects",
+    "categories": {
+      "contracting": "Contracting & Supplies",
+      "real_estate": "Real Estate Development",
+      "supply": "Concrete & Material Supply"
+    },
+    "slideLabels": {
+      "category": "Sector",
+      "scope": "Scope",
+      "status": "Execution",
+      "inquire": "Inquire About Similar Project"
+    },
+    "ctaText": "FROM CONCEPT TO COMPLETION WE BUILD LASTING VALUE",
+    "ctaButton": "Contact Us"
+  },
+  "contactPage": {
+    "heading": "GET IN TOUCH",
+    "subtitle": "Let’s Build Your Next Project Together",
+    "nameLabel": "NAME*",
+    "namePlaceholder": "Jane Doe",
+    "emailLabel": "EMAIL*",
+    "emailPlaceholder": "info@company.com",
+    "messageLabel": "MESSAGE*",
+    "messagePlaceholder": "Tell us about your project...",
+    "submit": "SEND INQUIRY",
+    "mapHeading": "Visit Our Headquarters",
+    "mapSubtitle": "Nasr City, Cairo, Egypt"
+  }
+}
