@@ -4,6 +4,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollHighlight from "@/components/originkit/ui/scroll-text-highlight";
+import { ArrowDownIcon } from "@/components/Icons";
 import { useLocale } from "@/lib/i18n";
 import { SITE_CONTACT } from "@/lib/site-data";
 
@@ -145,7 +146,7 @@ export default function AboutPageContent() {
             className="inline-flex items-center gap-3 bg-[#F2EFE9] px-8 py-4 text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-[#1C1C1C] shadow-2xl hover:bg-[#0d0a08] hover:text-white transition-colors"
           >
             <span>{t.about.downloadProfile}</span>
-            <span aria-hidden="true">↓</span>
+            <ArrowDownIcon className="w-4 h-4" />
           </a>
         </div>
       </section>

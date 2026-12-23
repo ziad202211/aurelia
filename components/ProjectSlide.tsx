@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { ArrowRightIcon } from "./Icons";
 
 export interface ProjectSlideProps {
   title: string;
@@ -76,7 +77,7 @@ export default function ProjectSlide({
             className="inline-flex items-center justify-center gap-3 border border-white/25 bg-[#1A4EA2] px-7 py-3.5 text-white hover:bg-[#F2EFE9] hover:text-[#1C1C1C] transition-colors font-bold w-full md:w-auto"
           >
             <span>{t.projects.slideLabels.inquire}</span>
-            <span className="text-base leading-none">→</span>
+            <ArrowRightIcon className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
       </div>

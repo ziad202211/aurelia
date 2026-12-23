@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useLocale } from "@/lib/i18n";
+import { ArrowRightIcon } from "./Icons";
 
 function subscribeViewport(callback: () => void) {
   window.addEventListener("resize", callback);
@@ -142,7 +143,7 @@ function IntroVideoPlayer() {
         className="absolute bottom-6 end-6 md:bottom-8 md:end-8 z-10 inline-flex items-center gap-1.5 bg-transparent border-0 p-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2EFE9]/75 transition-opacity hover:text-white hover:opacity-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] cursor-pointer"
       >
         <span>{t.intro.skip}</span>
-        <span aria-hidden="true">→</span>
+        <ArrowRightIcon className="w-3 h-3 rtl:rotate-180" />
       </button>
     </div>
   );

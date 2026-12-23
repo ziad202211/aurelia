@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { useLocale } from "@/lib/i18n";
 import { SERVICE_IMAGES } from "@/lib/site-data";
+import { ArrowLeftIcon, ArrowRightIcon } from "./Icons";
 
 export default function ServicesCarouselSection() {
   const { locale, t } = useLocale();
@@ -45,7 +46,7 @@ export default function ServicesCarouselSection() {
             className="inline-flex items-center gap-3 bg-[#1A4EA2] text-white px-7 py-4 text-xs font-bold uppercase tracking-[0.2em] hover:bg-[#1C1C1C] transition-colors shadow-lg"
           >
             <span>{t.home.servicesCarousel.cta}</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRightIcon className="w-3.5 h-3.5 rtl:rotate-180" />
           </Link>
         </div>
       </div>
@@ -59,9 +60,11 @@ export default function ServicesCarouselSection() {
           aria-label="Scroll services"
           className="absolute start-4 lg:-start-8 top-1/2 -translate-y-1/2 z-30 hidden lg:flex items-center justify-center w-16 h-16 bg-[#1C1C1C] text-[#F2EFE9] shadow-2xl hover:bg-[#1A4EA2] hover:scale-105 transition-all cursor-pointer border border-white/10"
         >
-          <span className="text-xl font-light">
-            {locale === "ar" ? "←" : "→"}
-          </span>
+          {locale === "ar" ? (
+            <ArrowLeftIcon className="w-5 h-5" />
+          ) : (
+            <ArrowRightIcon className="w-5 h-5" />
+          )}
         </button>
 
         {/* Carousel Track */}

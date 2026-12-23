@@ -2,6 +2,7 @@
 
 import { useLocale } from "@/lib/i18n";
 import { getMapEmbedSrc, SITE_CONTACT } from "@/lib/site-data";
+import { ArrowUpRightIcon } from "./Icons";
 
 interface LocationMapProps {
   zoom?: number;
@@ -36,7 +37,7 @@ export default function LocationMap({
         className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B8D5E0] hover:text-white transition-colors w-fit"
       >
         <span>{t.footer.openMap}</span>
-        <span aria-hidden="true">↗</span>
+        <ArrowUpRightIcon className="w-3.5 h-3.5 shrink-0" />
       </a>
     </div>
   );

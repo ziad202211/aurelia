@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { ArrowRightIcon } from "./Icons";
 
 export default function QualityControlSection() {
   const { t } = useLocale();
@@ -35,7 +36,7 @@ export default function QualityControlSection() {
             className="inline-flex items-center gap-3 bg-[#1A4EA2] px-8 py-4 text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-white shadow-xl hover:bg-[#F2EFE9] hover:text-[#1C1C1C] transition-colors"
           >
             <span>{t.home.qualityControl.cta}</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRightIcon className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
       </div>

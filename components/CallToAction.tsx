@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { ArrowRightIcon } from "./Icons";
 
 export default function CallToAction() {
   const { t } = useLocale();
@@ -103,7 +104,7 @@ export default function CallToAction() {
             className="inline-flex items-center gap-3 px-10 py-4 bg-[#1A4EA2] text-white hover:bg-[#F2EFE9] hover:text-[#1C1C1C] transition-colors uppercase tracking-[0.2em] text-xs font-bold shadow-2xl"
           >
             <span>{t.projects.ctaButton}</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRightIcon className="w-3.5 h-3.5 rtl:rotate-180" />
           </Link>
         </div>
       </div>

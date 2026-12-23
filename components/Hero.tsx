@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { ArrowLeftIcon, ArrowRightIcon } from "./Icons";
 
 export default function Hero() {
   const { locale, t } = useLocale();
@@ -72,7 +73,11 @@ export default function Hero() {
               className="inline-flex items-center gap-2.5 bg-[#1A4EA2] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-xl shadow-[#1A4EA2]/30 hover:bg-[#F2EFE9] hover:text-[#0d0a08] transition-colors"
             >
               <span>{t.home.hero.exploreProjects}</span>
-              <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
+              {isRtl ? (
+                <ArrowLeftIcon className="w-3.5 h-3.5" />
+              ) : (
+                <ArrowRightIcon className="w-3.5 h-3.5" />
+              )}
             </Link>
             <Link
               href="/services"

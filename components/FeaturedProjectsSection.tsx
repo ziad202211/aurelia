@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 
 export default function FeaturedProjectsSection() {
   const { t } = useLocale();
@@ -32,7 +33,7 @@ export default function FeaturedProjectsSection() {
                 className="inline-flex items-center gap-3 bg-[#1C1C1C] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#F2EFE9] hover:bg-[#1A4EA2] transition-colors shadow-lg"
               >
                 <span>{t.home.featured.viewAll}</span>
-                <span aria-hidden="true">→</span>
+                <ArrowRightIcon className="w-3.5 h-3.5 rtl:rotate-180" />
               </Link>
             </div>
           </div>
@@ -65,7 +66,7 @@ export default function FeaturedProjectsSection() {
                 </h3>
               </div>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 bg-black/30 text-white transition-all group-hover:bg-[#1A4EA2] group-hover:border-[#1A4EA2]">
-                ↗
+                <ArrowUpRightIcon className="w-4 h-4" />
               </span>
             </div>
           </Link>
@@ -95,7 +96,7 @@ export default function FeaturedProjectsSection() {
                 </h3>
               </div>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 bg-black/30 text-white transition-all group-hover:bg-[#1A4EA2] group-hover:border-[#1A4EA2]">
-                ↗
+                <ArrowUpRightIcon className="w-4 h-4" />
               </span>
             </div>
           </Link>

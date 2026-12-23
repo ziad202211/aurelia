@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, FormEvent } from "react";
 import { useLocale } from "@/lib/i18n";
 import { SITE_CONTACT } from "@/lib/site-data";
+import { CheckIcon } from "./Icons";
 
 interface ContactSectionProps {
   variant?: "home" | "page";
@@ -112,8 +113,8 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
             <div className="w-full max-w-[460px] border border-white/15 bg-[#0d0a08]/45 backdrop-blur-md p-7 sm:p-9">
               {submitted ? (
                 <div className="py-10 text-center flex flex-col items-center gap-5">
-                  <div className="h-14 w-14 bg-[#1A4EA2] flex items-center justify-center text-white text-2xl font-bold">
-                    ✓
+                  <div className="h-14 w-14 bg-[#1A4EA2] flex items-center justify-center text-white">
+                    <CheckIcon className="w-6 h-6" />
                   </div>
                   <h3 className="font-owners text-2xl md:text-3xl font-bold text-[#F2EFE9]">
                     {t.home.contact.submittedTitle}

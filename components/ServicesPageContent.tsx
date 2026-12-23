@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CheckIcon } from "@/components/Icons";
 import { useLocale } from "@/lib/i18n";
 import { SERVICE_IMAGES } from "@/lib/site-data";
 
@@ -97,7 +98,11 @@ export default function ServicesPageContent() {
                 className="border border-white/10 bg-[#0d0a08]/80 p-7 flex flex-col justify-between hover:border-[#1A4EA2] transition-colors"
               >
                 <span className="font-display font-bold text-5xl text-[#1A4EA2] mb-5 block">
-                  {item.stat}
+                  {item.stat === "✓" ? (
+                    <CheckIcon className="w-11 h-11" />
+                  ) : (
+                    item.stat
+                  )}
                 </span>
                 <div>
                   <h3 className="font-display font-bold text-xl text-[#F2EFE9] mb-2">
