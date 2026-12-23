@@ -6,107 +6,81 @@ import { useLocale } from "@/lib/i18n";
 
 export default function Hero() {
   const { locale, t } = useLocale();
-
-  const line1Words = t.home.hero.line1.split(" ");
-  const line2Words = t.home.hero.line2.split(" ");
+  const isRtl = locale === "ar";
 
   return (
-    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#0d0a08]">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative min-h-screen w-full flex items-end md:items-center overflow-hidden bg-[#0d0a08] text-[#F2EFE9]">
+      {/* Studio Centerpiece Background Image (Mirrored in RTL so dark space stays behind text) */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/main.jpg"
-          alt="Al-Saqr Contracting Construction Site"
+          src="/hero-centerpiece.jpg"
+          alt="Al-Saqr Construction Studio Hard Hat"
           fill
           priority
           sizes="100vw"
-          className="object-cover scale-[1.02]"
+          className={`object-cover object-[72%_center] md:object-center transition-transform duration-700 ${
+            isRtl ? "-scale-x-100" : ""
+          }`}
         />
-        {/* Deep Charcoal Architectural Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a08]/80 via-[#0d0a08]/55 to-[#0d0a08]/90" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0d0a08_90%)] opacity-60" />
+
+        {/* Faint Architectural Blueprint Grid */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(184,213,224,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(184,213,224,0.45) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
+
+        {/* Directional Dark Gradient for Crisp Text Legibility */}
+        <div
+          className={`pointer-events-none absolute inset-0 ${
+            isRtl
+              ? "bg-gradient-to-l from-[#0d0a08]/95 via-[#0d0a08]/55 to-transparent"
+              : "bg-gradient-to-r from-[#0d0a08]/95 via-[#0d0a08]/55 to-transparent"
+          }`}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0a08]/75 via-transparent to-[#0d0a08]/45" />
       </div>
 
-      {/* Main Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pt-24 pb-20 flex flex-col items-center text-center">
-        {/* Display Headline */}
-        <h1 className="font-display font-bold tracking-tight leading-[0.95] uppercase">
-          {/* Line 1 */}
-          <span className="block text-[13vw] sm:text-[10vw] lg:text-[7.5rem] xl:text-[8.5rem] text-[#F2EFE9]">
-            {locale === "ar"
-              ? line1Words.map((word, idx) => (
-                  <span key={idx} className="hero-title-word mx-2">
-                    <span
-                      className="hero-title-char"
-                      style={{ animationDelay: `${0.15 + idx * 0.12}s` }}
-                    >
-                      {word}
-                    </span>
-                  </span>
-                ))
-              : line1Words.map((word, wordIdx) => (
-                  <span key={wordIdx} className="hero-title-word mx-1 md:mx-2">
-                    {word.split("").map((char, charIdx) => (
-                      <span
-                        key={charIdx}
-                        className="hero-title-char"
-                        style={{
-                          animationDelay: `${0.15 + wordIdx * 0.14 + charIdx * 0.04}s`,
-                        }}
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-          </span>
+      {/* Main Content (Start Side) */}
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-10 pt-44 pb-14 md:pt-32 md:pb-28">
+        <div className="max-w-xl">
+          {/* Stacked Bold Display Headline */}
+          <h1 className="font-owners font-bold uppercase tracking-tight leading-[0.95] text-[#F2EFE9]">
+            <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem]">
+              {t.home.hero.line1}
+            </span>
+            <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1">
+              {t.home.hero.line2}
+            </span>
+            <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1 text-[#B8D5E0]">
+              {t.home.hero.line3}
+            </span>
+          </h1>
 
-          {/* Line 2 (Brand Primary Blue #1A4EA2) */}
-          <span className="block mt-2 text-[11vw] sm:text-[8.5vw] lg:text-[6.2rem] xl:text-[7.2rem] text-[#1A4EA2] drop-shadow-[0_6px_30px_rgba(26,78,162,0.45)]">
-            {locale === "ar"
-              ? line2Words.map((word, idx) => (
-                  <span key={idx} className="hero-title-word mx-2">
-                    <span
-                      className="hero-title-char"
-                      style={{ animationDelay: `${0.4 + idx * 0.12}s` }}
-                    >
-                      {word}
-                    </span>
-                  </span>
-                ))
-              : line2Words.map((word, wordIdx) => (
-                  <span key={wordIdx} className="hero-title-word mx-1.5 md:mx-2.5">
-                    {word.split("").map((char, charIdx) => (
-                      <span
-                        key={charIdx}
-                        className="hero-title-char"
-                        style={{
-                          animationDelay: `${0.42 + wordIdx * 0.12 + charIdx * 0.03}s`,
-                        }}
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-          </span>
-        </h1>
+          {/* Concise Subheadline */}
+          <p className="mt-6 md:mt-7 text-sm sm:text-base text-[#E3DED6]/80 leading-relaxed max-w-md">
+            {t.home.hero.subtitle}
+          </p>
 
-        {/* Action Buttons */}
-        <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 bg-[#1A4EA2] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-lg shadow-[#1A4EA2]/30 hover:bg-[#153e82] transition-all"
-          >
-            <span>{t.home.hero.exploreProjects}</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 border border-[#F2EFE9]/30 bg-black/35 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2EFE9] backdrop-blur-md hover:border-[#B8D5E0] hover:bg-white/10 transition-all"
-          >
-            <span>{t.home.hero.ourServices}</span>
-          </Link>
+          {/* Sharp Action Buttons */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2.5 bg-[#1A4EA2] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-xl shadow-[#1A4EA2]/30 hover:bg-[#F2EFE9] hover:text-[#0d0a08] transition-colors"
+            >
+              <span>{t.home.hero.exploreProjects}</span>
+              <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2.5 border border-[#F2EFE9]/25 bg-black/35 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2EFE9] backdrop-blur-md hover:border-[#B8D5E0] hover:bg-white/10 transition-colors"
+            >
+              <span>{t.home.hero.ourServices}</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

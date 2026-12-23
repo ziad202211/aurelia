@@ -45,7 +45,9 @@
     "hero": {
       "eyebrow": "Al-Saqr Contracting & Supplies — Since 2014",
       "line1": "PROJECTS",
-      "line2": "DESIGNED TO LAST.",
+      "line2": "DESIGNED",
+      "line3": "TO LAST.",
+      "subtitle": "From concept to completion, we combine technical expertise, reliable execution, and rigorous quality control to create lasting value.",
       "scrollDown": "Scroll to explore",
       "exploreProjects": "Explore Projects",
       "ourServices": "Our Services"

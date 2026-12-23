@@ -13,21 +13,15 @@ export default function ServicesCarouselSection() {
   const handleScrollNext = () => {
     if (!scrollRef.current) return;
     const container = scrollRef.current;
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    const currentOffset = Math.abs(container.scrollLeft);
     const amount = Math.max(container.clientWidth * 0.65, 340);
-    const directionMultiplier = locale === "ar" ? -1 : 1;
 
-    if (locale === "en") {
-      if (
-        container.scrollLeft + container.clientWidth >=
-        container.scrollWidth - 24
-      ) {
-        container.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        container.scrollBy({ left: amount, behavior: "smooth" });
-      }
+    if (currentOffset >= maxScroll - 24) {
+      container.scrollTo({ left: 0, behavior: "smooth" });
     } else {
       container.scrollBy({
-        left: amount * directionMultiplier,
+        left: locale === "ar" ? -amount : amount,
         behavior: "smooth",
       });
     }
@@ -37,13 +31,6 @@ export default function ServicesCarouselSection() {
     <section className="flex flex-col lg:flex-row w-full bg-[#E3DED6] text-[#1C1C1C] overflow-hidden relative">
       {/* Left Sticky Text Panel */}
       <div className="w-full lg:w-[40%] p-6 pt-16 md:p-14 lg:p-20 flex flex-col justify-center lg:sticky lg:top-0 lg:h-screen z-20 bg-[#E3DED6]">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-10 h-[2px] bg-[#1A4EA2]" />
-          <h4 className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-[#1A4EA2] font-bold">
-            {t.home.servicesCarousel.eyebrow}
-          </h4>
-        </div>
-
         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.05] mb-6 text-[#1C1C1C]">
           {t.home.servicesCarousel.heading}
         </h2>
