@@ -245,12 +245,12 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               Facebook
             </a>
             <a
-              href={SITE_CONTACT.socials.linkedin}
+              href={SITE_CONTACT.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#1A4EA2] transition-colors"
             >
-              LinkedIn
+              Instagram
             </a>
           </div>
         </div>

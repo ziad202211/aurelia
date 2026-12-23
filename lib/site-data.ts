@@ -19,8 +19,9 @@ export const SITE_CONTACT = {
     { display: "+20 122 352 1423", href: "tel:+201223521423" },
   ],
   socials: {
-    facebook: "https://facebook.com",
-    linkedin: "https://linkedin.com",
+    facebook: "https://www.facebook.com/share/1FnysdiTJV/?mibextid=wwXIfr",
+    instagram:
+      "https://www.instagram.com/alsaqr.construction?dmpr=NmF3ZndpcmZqYnY%3D&utm_source=qr",
   },
   companyProfilePdf: "/Al_Saqr_Company_profile_dg.pdf",
   companyProfileDownloadName: "Al-Saqr-Company-Profile.pdf",
