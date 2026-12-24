@@ -95,6 +95,7 @@
       "messageLabel": "الرسالة",
       "messagePlaceholder": "مرحباً!",
       "submit": "إرسال الاستفسار",
+      "submitting": "جاري الإرسال...",
       "submittedTitle": "تم استلام استفسارك",
       "submittedMessage": "شكراً لتواصلك مع شركة الصقر للمقاولات. سيتواصل معك فريقنا الهندسي في أقرب وقت.",
       "sendAnother": "إرسال استفسار آخر"
@@ -291,6 +292,7 @@
     "messageLabel": "الرسالة*",
     "messagePlaceholder": "أخبرنا عن مشروعك...",
     "submit": "إرسال الاستفسار",
+    "submitting": "جاري الإرسال...",
     "mapHeading": "زوروا مقرنا الرئيسي",
     "mapSubtitle": "مدينة نصر، القاهرة، مصر"
   }

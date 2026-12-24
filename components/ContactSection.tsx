@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, FormEvent } from "react";
+import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import { useLocale } from "@/lib/i18n";
 import { SITE_CONTACT } from "@/lib/site-data";
 import { CheckIcon } from "./Icons";
@@ -15,16 +16,16 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
   const isPage = variant === "page";
   const formCopy = isPage ? t.contactPage : t.home.contact;
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
-  };
+  const [state, handleSubmit, resetForm] = useForm("xeakpyoa", {
+    data: {
+      source: isPage ? "Contact Page" : "Home Page",
+      locale,
+    },
+  });
+  const submitted = state.succeeded;
 
   return (
     <section
@@ -129,7 +130,7 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
                   <button
                     type="button"
                     onClick={() => {
-                      setSubmitted(false);
+                      resetForm();
                       setName("");
                       setEmail("");
                       setMessage("");
@@ -150,12 +151,21 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
                     </label>
                     <input
                       id={`name-${variant}`}
+                      name="name"
                       type="text"
+                      autoComplete="name"
                       required
+                      disabled={state.submitting}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={formCopy.namePlaceholder}
-                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors"
+                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors disabled:opacity-60"
+                    />
+                    <ValidationError
+                      prefix={formCopy.nameLabel.replace("*", "")}
+                      field="name"
+                      errors={state.errors}
+                      className="mt-1.5 text-xs text-red-400"
                     />
                   </div>
 
@@ -168,12 +178,21 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
                     </label>
                     <input
                       id={`email-${variant}`}
+                      name="email"
                       type="email"
+                      autoComplete="email"
                       required
+                      disabled={state.submitting}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={formCopy.emailPlaceholder}
-                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors"
+                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors disabled:opacity-60"
+                    />
+                    <ValidationError
+                      prefix={formCopy.emailLabel.replace("*", "")}
+                      field="email"
+                      errors={state.errors}
+                      className="mt-1.5 text-xs text-red-400"
                     />
                   </div>
 
@@ -186,21 +205,35 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
                     </label>
                     <textarea
                       id={`message-${variant}`}
+                      name="message"
                       rows={3}
                       required={isPage}
+                      disabled={state.submitting}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={formCopy.messagePlaceholder}
-                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors resize-none"
+                      className="w-full border-0 border-b border-white/25 bg-transparent px-0 py-2.5 text-sm md:text-base text-[#F2EFE9] placeholder:text-white/40 focus:border-[#F2EFE9] focus:outline-none transition-colors resize-none disabled:opacity-60"
+                    />
+                    <ValidationError
+                      prefix={formCopy.messageLabel.replace("*", "")}
+                      field="message"
+                      errors={state.errors}
+                      className="mt-1.5 text-xs text-red-400"
                     />
                   </div>
+
+                  <ValidationError
+                    errors={state.errors}
+                    className="border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"
+                  />
 
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center bg-[#F2EFE9] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0d0a08] hover:bg-[#1A4EA2] hover:text-white transition-colors cursor-pointer"
+                      disabled={state.submitting}
+                      className="inline-flex items-center justify-center bg-[#F2EFE9] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0d0a08] hover:bg-[#1A4EA2] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      {formCopy.submit}
+                      {state.submitting ? formCopy.submitting : formCopy.submit}
                     </button>
                   </div>
                 </form>

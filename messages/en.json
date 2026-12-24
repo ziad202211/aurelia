@@ -95,6 +95,7 @@
       "messageLabel": "MESSAGE",
       "messagePlaceholder": "Hello!",
       "submit": "SEND INQUIRY",
+      "submitting": "SENDING...",
       "submittedTitle": "Inquiry Received",
       "submittedMessage": "Thank you for reaching out to Al-Saqr Contracting. Our engineering team will get back to you shortly.",
       "sendAnother": "Send Another Inquiry"
@@ -291,6 +292,7 @@
     "messageLabel": "MESSAGE*",
     "messagePlaceholder": "Tell us about your project...",
     "submit": "SEND INQUIRY",
+    "submitting": "SENDING...",
     "mapHeading": "Visit Our Headquarters",
     "mapSubtitle": "Nasr City, Cairo, Egypt"
   }
