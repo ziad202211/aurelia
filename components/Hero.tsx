@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section className="relative min-h-[100svh] w-full flex items-end md:items-center overflow-hidden bg-[#0d0a08] text-[#F2EFE9]">
       {/* Studio Centerpiece Background Image (Mirrored in RTL so dark space stays behind text) */}
-      <div className="absolute inset-x-0 top-16 h-[52svh] md:top-0 md:h-auto md:inset-0 z-0 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-[62svh] md:top-0 md:h-auto md:inset-0 z-0 overflow-hidden">
         <Image
           src="/hero-centerpiece.jpg"
           alt="Al-Saqr Construction Studio Hard Hat"
@@ -46,7 +46,9 @@ export default function Hero() {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0a08]/75 via-transparent to-[#0d0a08]/45" />
         {/* Mobile: fade image bottom into page background */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0d0a08] to-transparent md:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#0d0a08] to-transparent md:hidden" />
+        {/* Mobile: soft fade at top under the header */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0d0a08]/80 to-transparent md:hidden" />
       </div>
 
       {/* Main Content (Start Side) */}
