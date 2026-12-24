@@ -49,7 +49,7 @@ export default function CallToAction() {
       <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
         {/* Background Image Strip */}
         <div
-          className="absolute z-0 w-full md:w-[38%] lg:w-[28%] h-[60vh] md:h-[56vh] -translate-y-8 md:-translate-y-10 flex items-center justify-center overflow-hidden"
+          className="absolute z-0 w-full md:w-[38%] lg:w-[28%] h-[60vh] md:h-[58vh] -translate-y-4 md:-translate-y-5 flex items-center justify-center overflow-hidden"
           style={{ clipPath: imageClipPath }}
         >
           <Image
@@ -64,7 +64,7 @@ export default function CallToAction() {
         </div>
 
         {/* Animated Text Container */}
-        <div className="relative z-10 max-w-5xl px-6 text-center -translate-y-8 md:-translate-y-10">
+        <div className="relative z-10 max-w-5xl px-6 text-center -translate-y-4 md:-translate-y-5">
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight tracking-tight uppercase">
             {words.map((word, i) => {
               const wordStart = 0.15 + (i / words.length) * 0.55;
@@ -92,7 +92,7 @@ export default function CallToAction() {
 
         {/* Contact Button */}
         <div
-          className="absolute bottom-8 md:bottom-12 z-20 transition-all duration-100 ease-out"
+          className="absolute bottom-12 md:bottom-16 z-20 transition-all duration-100 ease-out"
           style={{
             opacity: Math.min(1, btnOpacity),
             transform: btnTransform,

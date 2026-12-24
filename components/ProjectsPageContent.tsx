@@ -145,16 +145,28 @@ export default function ProjectsPageContent() {
           </div>
 
           {/* Projects Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
             {filteredProjects.map((project) => {
               const title = locale === "ar" ? project.titleAr : project.titleEn;
-              const categoryName = t.projects.categories[project.category];
+              const description =
+                locale === "ar" ? project.descriptionAr : project.descriptionEn;
+              const location =
+                locale === "ar" ? project.locationAr : project.locationEn;
+              const meta = locale === "ar" ? project.metaAr : project.metaEn;
+
               return (
                 <article
                   key={project.id}
-                  className="group flex flex-col overflow-hidden bg-white border border-[#1C1C1C]/10 shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group flex flex-col"
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1C1C1C]">
+                  {/* Diagonal Chamfered Image Frame */}
+                  <div
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-[#1C1C1C]"
+                    style={{
+                      clipPath:
+                        "polygon(36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px)",
+                    }}
+                  >
                     <Image
                       src={project.image}
                       alt={title}
@@ -162,18 +174,54 @@ export default function ProjectsPageContent() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-                    <span className="absolute top-3 start-3 bg-[#0d0a08]/80 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#B8D5E0]">
-                      {categoryName}
-                    </span>
-                    <span className="absolute bottom-3 end-3 bg-white/90 px-2.5 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
-                      #{String(project.id).padStart(2, "0")}
-                    </span>
                   </div>
-                  <div className="p-6 flex flex-col flex-1 justify-between">
-                    <h3 className="font-display font-bold text-lg md:text-xl text-[#1C1C1C] leading-snug group-hover:text-[#1A4EA2] transition-colors">
+
+                  {/* Clean Open Editorial Text & Metadata */}
+                  <div className="pt-5 flex flex-col flex-1">
+                    <h3 className="font-owners font-bold text-xl md:text-[22px] text-[#1C1C1C] leading-snug group-hover:text-[#1A4EA2] transition-colors">
                       {title}
                     </h3>
+
+                    <p className="mt-2.5 mb-5 text-sm text-[#747F89] leading-relaxed">
+                      {description}
+                    </p>
+
+                    <div className="mt-auto pt-4 border-t border-[#1C1C1C]/10 flex flex-wrap items-center gap-4 text-xs font-medium text-[#1C1C1C]/80">
+                      <span className="inline-flex items-center gap-2">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="w-4 h-4 text-[#1A4EA2] shrink-0"
+                        >
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                          <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span>{location}</span>
+                      </span>
+
+                      <span className="inline-flex items-center gap-2">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="w-4 h-4 text-[#1A4EA2] shrink-0"
+                        >
+                          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                          <polyline points="2 17 12 22 22 17" />
+                          <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                        <span>{meta}</span>
+                      </span>
+                    </div>
                   </div>
                 </article>
               );
