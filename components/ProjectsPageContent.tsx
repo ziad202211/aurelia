@@ -14,9 +14,9 @@ import { PROJECTS, ProjectCategory } from "@/lib/site-data";
 type FilterValue = "all" | ProjectCategory;
 
 const HERO_IMAGES = [
-  "/photo-1481253127861-534498168948.avif",
-  "/images/projects/swedy.webp",
-  "/images/projects/new akhmeem.jpeg",
+  { src: "/photo-1481253127861-534498168948.avif", position: "center center" },
+  { src: "/images/projects/swedy.webp", position: "center 35%" },
+  { src: "/images/projects/water-land.jpg", position: "center center" },
 ];
 
 function PillarIcon({ category }: { category: string }) {
@@ -191,11 +191,15 @@ export default function ProjectsPageContent() {
                 {/* Hero Photo */}
                 <div className="relative w-full lg:w-[calc(100%-1.5rem)] h-[240px] sm:h-[340px] lg:h-[420px] lg:ms-6 overflow-hidden bg-[#1C1C1C]">
                   <Image
-                    src={HERO_IMAGES[pillarOffset % HERO_IMAGES.length]}
+                    src={HERO_IMAGES[pillarOffset % HERO_IMAGES.length].src}
                     alt={t.projects.heroTitle}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 66vw"
+                    style={{
+                      objectPosition:
+                        HERO_IMAGES[pillarOffset % HERO_IMAGES.length].position,
+                    }}
                     className="object-cover transition-all duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08]/35 via-transparent to-transparent" />
@@ -322,6 +326,11 @@ export default function ProjectsPageContent() {
                       alt={title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      style={
+                        project.image.includes("swedy.webp")
+                          ? { objectPosition: "center 28%" }
+                          : undefined
+                      }
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>

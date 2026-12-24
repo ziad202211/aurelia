@@ -56,6 +56,21 @@ export const SERVICE_IMAGES = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 1,
+    category: "real_estate",
+    titleEn: "Water Land",
+    titleAr: "ووتر لاند",
+    descriptionEn:
+      "Coastal resort and leisure destination in Ain Sokhna featuring lagoon pools, waterfront buildings, and modern hospitality finishes.",
+    descriptionAr:
+      "مشروع منتجع سياحي وسكني متكامل في العين السخنة يضم حمامات سباحة ومباني مطلة على البحر بأحدث التشطيبات المعمارية.",
+    locationEn: "Ain Sokhna, Egypt",
+    locationAr: "العين السخنة، مصر",
+    metaEn: "Real Estate Development",
+    metaAr: "التطوير العقاري",
+    image: "/images/projects/water-land.jpg",
+  },
+  {
+    id: 2,
     category: "contracting",
     titleEn: "TMG – Madinaty Project",
     titleAr: "مجموعة طلعت مصطفى – مشروع مدينتي",
@@ -73,7 +88,7 @@ export const PROJECTS: ProjectItem[] = [
     scopeAr: "أعمال المقاولات السكنية والإنشائية المتكاملة",
   },
   {
-    id: 2,
+    id: 3,
     category: "contracting",
     titleEn: "Al Rehab – New Ismailia Residential Buildings",
     titleAr: "شركة الرحاب – عمارات الإسماعيلية الجديدة",
@@ -88,7 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/ismailia.png",
   },
   {
-    id: 3,
+    id: 4,
     category: "contracting",
     titleEn: "Ministry of Defense – Military Entity Project",
     titleAr: "مشروع وزارة الدفاع – الكيان العسكري",
@@ -103,7 +118,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/kayan askary.png",
   },
   {
-    id: 4,
+    id: 5,
     category: "contracting",
     titleEn: "Assiut Police Points",
     titleAr: "نقاط شرطة أسيوط",
@@ -118,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/police of asuit.png",
   },
   {
-    id: 5,
+    id: 6,
     category: "contracting",
     titleEn: "Ministry of Awqaf – Ministries District",
     titleAr: "وزارة الأوقاف – حي الوزارات",
@@ -133,7 +148,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/wezaret al awqaf.png",
   },
   {
-    id: 6,
+    id: 7,
     category: "contracting",
     titleEn: "New Assiut Security Directorate",
     titleAr: "مديرية أمن أسيوط الجديدة",
@@ -148,7 +163,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/amn asyout.png",
   },
   {
-    id: 7,
+    id: 8,
     category: "contracting",
     titleEn: "Akhmim New Prison",
     titleAr: "سجن أخميم الجديدة",
@@ -163,7 +178,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/akhmeem project.png",
   },
   {
-    id: 8,
+    id: 9,
     category: "contracting",
     titleEn: "El Sewedy University",
     titleAr: "جامعة السويدي",
@@ -181,7 +196,7 @@ export const PROJECTS: ProjectItem[] = [
     scopeAr: "تنفيذ المنشآت التعليمية والمؤسسية المتكاملة",
   },
   {
-    id: 9,
+    id: 10,
     category: "contracting",
     titleEn: "Town Katameya Villas",
     titleAr: "فيلات تاون القطامية",
@@ -196,7 +211,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/town qattamya.png",
   },
   {
-    id: 10,
+    id: 11,
     category: "real_estate",
     titleEn: "Porto Golf Marina",
     titleAr: "بورتو جولف مارينا",
@@ -211,7 +226,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/poto golf.png",
   },
   {
-    id: 11,
+    id: 12,
     category: "real_estate",
     titleEn: "Buildings 208, 209, 211, 212 – Amer Group",
     titleAr: "عمارات 208، 209، 211، 212 – شركة عامر جروب",
@@ -226,7 +241,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/amer.webp",
   },
   {
-    id: 12,
+    id: 13,
     category: "supply",
     titleEn: "New Assiut Security Directorate — 30,000 m³",
     titleAr: "مديرية أمن أسيوط الجديدة – كمية توريد 30,000 م³",
@@ -241,7 +256,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/amn asyout.png",
   },
   {
-    id: 13,
+    id: 14,
     category: "supply",
     titleEn: "Assiut Security Forces — 30,000 m³",
     titleAr: "قوات أمن أسيوط – كمية توريد 30,000 م³",
@@ -256,7 +271,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/services/service_4.png",
   },
   {
-    id: 14,
+    id: 15,
     category: "supply",
     titleEn: "New Akhmim Rehabilitation & Correction Center — 145,915 m³",
     titleAr: "مشروع إنشاء مركز التأهيل والإصلاح بمدينة أخميم الجديدة – 145,915 م³",
@@ -274,7 +289,7 @@ export const PROJECTS: ProjectItem[] = [
     scopeAr: "توريد 145,915 م³ من الخرسانة الجاهزة وفق أعلى معايير الجودة",
   },
   {
-    id: 15,
+    id: 16,
     category: "supply",
     titleEn: "Dar El Salam Axis Project — 23,142 m³",
     titleAr: "مشروع إنشاء محور دار السلام – 23,142 م³",
