@@ -21,7 +21,9 @@ export default function AboutPageContent() {
           src="/images/about.avif"
           alt="About Al-Saqr Contracting"
           fill
-          priority
+          preload
+          fetchPriority="high"
+          quality={95}
           sizes="100vw"
           className="object-cover"
         />
@@ -33,7 +35,9 @@ export default function AboutPageContent() {
             alt="Al-Saqr Construction Logo"
             width={2251}
             height={461}
-            priority
+            preload
+            quality={95}
+            sizes="(max-width: 640px) 220px, (max-width: 768px) 360px, 460px"
             style={{ height: "auto" }}
             className="w-[220px] sm:w-[360px] md:w-[460px] max-w-[82vw] object-contain drop-shadow-2xl"
           />
@@ -130,6 +134,10 @@ export default function AboutPageContent() {
             alt="Al-Saqr Emblem"
             width={2251}
             height={1485}
+            loading="lazy"
+            decoding="async"
+            quality={95}
+            sizes="96px"
             style={{ width: "auto" }}
             className="h-10 sm:h-12 object-contain mb-6 sm:mb-8 opacity-90"
           />

@@ -121,6 +121,9 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
             alt="Al-Saqr Construction"
             width={2251}
             height={461}
+            loading="lazy"
+            quality={95}
+            sizes="220px"
             style={{ width: "auto" }}
             className="h-8 md:h-10 object-contain"
           />
@@ -141,29 +144,37 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
 
       {/* Menu Content */}
       <div className="flex-1 flex flex-col lg:flex-row w-full max-w-[1400px] mx-auto px-5 sm:px-6 md:px-10 py-6 sm:py-10 gap-8 lg:gap-10">
-        {/* Image Preview Stack */}
+        {/* Image Preview Stack — only mounted when menu is open to avoid off-screen downloads */}
         <div className="hidden lg:flex w-[34%] relative items-center justify-center">
-          <div className="relative w-full aspect-[4/5] max-h-[60vh]">
-            <div className="absolute -top-4 start-8 w-[82%] h-full z-0 rotate-[5deg] opacity-75 shadow-2xl overflow-hidden border border-[#1C1C1C]/15">
-              <Image
-                src={currentHoverData.img2}
-                alt=""
-                fill
-                sizes="30vw"
-                className="object-cover transition-all duration-700"
-              />
+          {isOpen && (
+            <div className="relative w-full aspect-[4/5] max-h-[60vh]">
+              <div className="absolute -top-4 start-8 w-[82%] h-full z-0 rotate-[5deg] opacity-75 shadow-2xl overflow-hidden border border-[#1C1C1C]/15">
+                <Image
+                  src={currentHoverData.img2}
+                  alt=""
+                  fill
+                  loading="lazy"
+                  decoding="async"
+                  quality={90}
+                  sizes="30vw"
+                  className="object-cover transition-all duration-700"
+                />
+              </div>
+              <div className="absolute top-4 start-0 w-[90%] h-full z-10 -rotate-[2deg] shadow-2xl overflow-hidden border border-[#1C1C1C]/20">
+                <Image
+                  src={currentHoverData.img1}
+                  alt=""
+                  fill
+                  loading="lazy"
+                  decoding="async"
+                  quality={90}
+                  sizes="35vw"
+                  className="object-cover transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+              </div>
             </div>
-            <div className="absolute top-4 start-0 w-[90%] h-full z-10 -rotate-[2deg] shadow-2xl overflow-hidden border border-[#1C1C1C]/20">
-              <Image
-                src={currentHoverData.img1}
-                alt=""
-                fill
-                sizes="35vw"
-                className="object-cover transition-all duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Center Links */}

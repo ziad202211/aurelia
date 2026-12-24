@@ -20,7 +20,9 @@ export default function ServicesPageContent() {
           src="/images/services.avif"
           alt={t.services.heroTitle}
           fill
-          priority
+          preload
+          fetchPriority="high"
+          quality={95}
           sizes="100vw"
           className="object-cover"
         />
@@ -58,6 +60,9 @@ export default function ServicesPageContent() {
                     src={SERVICE_IMAGES[idx]}
                     alt={service.title}
                     fill
+                    loading="lazy"
+                    decoding="async"
+                    quality={90}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -133,6 +138,9 @@ export default function ServicesPageContent() {
                 src="/services/service_8.png"
                 alt={t.services.qualityPolicy.heading}
                 fill
+                loading="lazy"
+                decoding="async"
+                quality={95}
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />

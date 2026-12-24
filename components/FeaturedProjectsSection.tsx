@@ -30,8 +30,8 @@ export default function FeaturedProjectsSection() {
         {/* Top Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 md:mb-16">
           <div className="lg:col-span-7">
-            <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight uppercase">
-              <span className="block text-[#1C1C1C] mb-2 md:mb-3">{t.home.featured.part1}</span>
+            <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.08] rtl:leading-[1.2] tracking-tight uppercase">
+              <span className="block text-[#1C1C1C]">{t.home.featured.part1}</span>
               <span className="block text-[#1A4EA2]">{t.home.featured.part2}</span>
             </h2>
           </div>
@@ -85,6 +85,9 @@ export default function FeaturedProjectsSection() {
                     src={project.image}
                     alt={title}
                     fill
+                    loading="lazy"
+                    decoding="async"
+                    quality={95}
                     sizes="(max-width: 768px) 100vw, 33vw"
                     style={{ objectPosition: getImagePosition(project.id) }}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

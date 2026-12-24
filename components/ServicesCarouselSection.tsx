@@ -83,6 +83,9 @@ export default function ServicesCarouselSection() {
                   src={SERVICE_IMAGES[idx]}
                   alt={service.title}
                   fill
+                  loading="lazy"
+                  decoding="async"
+                  quality={90}
                   sizes="(max-width: 768px) 85vw, (max-width: 1200px) 45vw, 30vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />

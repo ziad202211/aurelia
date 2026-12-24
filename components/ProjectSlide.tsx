@@ -27,6 +27,9 @@ export default function ProjectSlide({
           src={imageSrc}
           alt={title}
           fill
+          loading="lazy"
+          decoding="async"
+          quality={95}
           sizes="100vw"
           className="object-cover opacity-85"
         />

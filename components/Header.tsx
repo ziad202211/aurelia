@@ -102,7 +102,9 @@ export default function Header({ theme = "dark" }: HeaderProps) {
             alt="Al-Saqr Contracting Logo"
             width={2251}
             height={1485}
-            priority
+            preload
+            quality={95}
+            sizes="120px"
             style={{ width: "auto" }}
             className={`h-7 sm:h-9 md:h-11 object-contain transition-all ${
               isLightTop ? "brightness-0" : ""

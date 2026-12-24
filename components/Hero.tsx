@@ -17,7 +17,9 @@ export default function Hero() {
           src="/hero-centerpiece.jpg"
           alt="Al-Saqr Construction Studio Hard Hat"
           fill
-          priority
+          preload
+          fetchPriority="high"
+          quality={95}
           sizes="100vw"
           className={`object-cover object-[72%_center] md:object-center transition-transform duration-700 ${
             isRtl ? "-scale-x-100" : ""

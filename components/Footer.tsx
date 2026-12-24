@@ -21,6 +21,10 @@ export default function Footer() {
                 alt="Al-Saqr Construction"
                 width={2251}
                 height={461}
+                loading="lazy"
+                decoding="async"
+                quality={95}
+                sizes="240px"
                 style={{ width: "auto" }}
                 className="h-10 md:h-12 object-contain opacity-95"
               />

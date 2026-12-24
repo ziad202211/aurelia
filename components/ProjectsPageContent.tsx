@@ -194,7 +194,9 @@ export default function ProjectsPageContent() {
                     src={HERO_IMAGES[pillarOffset % HERO_IMAGES.length].src}
                     alt={t.projects.heroTitle}
                     fill
-                    priority
+                    preload
+                    fetchPriority="high"
+                    quality={95}
                     sizes="(max-width: 1024px) 100vw, 66vw"
                     style={{
                       objectPosition:
@@ -325,6 +327,9 @@ export default function ProjectsPageContent() {
                       src={project.image}
                       alt={title}
                       fill
+                      loading="lazy"
+                      decoding="async"
+                      quality={90}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       style={
                         project.image.includes("swedy.webp")

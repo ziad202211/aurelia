@@ -76,11 +76,13 @@ blockquote,
   letter-spacing: normal !important;
 }
 
-[dir="rtl"] h1,
-[dir="rtl"] h2,
-[dir="rtl"] h3,
-[dir="rtl"] blockquote {
-  line-height: 1.45;
+@layer base {
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] blockquote {
+    line-height: 1.4;
+  }
 }
 
 /* Hero Section Animations */

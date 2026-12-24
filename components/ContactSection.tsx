@@ -41,8 +41,12 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
         alt="Al-Saqr Contracting Engineering Team"
         fill
         sizes="100vw"
+        quality={95}
+        preload={isPage}
+        fetchPriority={isPage ? "high" : undefined}
+        loading={isPage ? undefined : "lazy"}
+        decoding="async"
         className="object-cover"
-        priority={isPage}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a08]/80 via-[#0d0a08]/65 to-[#0d0a08]/75" />
 

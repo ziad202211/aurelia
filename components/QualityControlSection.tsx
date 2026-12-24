@@ -15,6 +15,9 @@ export default function QualityControlSection() {
         src="/services/service_8.png"
         alt={t.home.qualityControl.title}
         fill
+        loading="lazy"
+        decoding="async"
+        quality={95}
         sizes="100vw"
         className="object-cover"
       />

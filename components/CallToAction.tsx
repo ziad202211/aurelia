@@ -56,7 +56,10 @@ export default function CallToAction() {
             src="/images/about.avif"
             alt="Al-Saqr Contracting Architecture"
             fill
-            sizes="(max-width: 768px) 100vw, 40vw"
+            loading="lazy"
+            decoding="async"
+            quality={90}
+            sizes="(max-width: 768px) 86vw, 40vw"
             className="object-cover"
             style={{ transform: `scale(${imageScale})` }}
           />
