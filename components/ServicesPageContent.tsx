@@ -161,7 +161,7 @@ export default function ServicesPageContent() {
       <section className="w-full bg-[#0d0a08] text-[#F2EFE9] py-16 md:py-28 px-5 sm:px-6 md:px-10">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-14">
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F2EFE9] mb-4">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.15] rtl:leading-[1.5] text-[#F2EFE9] mb-4">
               {t.services.laboratory.heading}
             </h2>
             <p className="text-base md:text-lg text-[#E3DED6]/75 leading-relaxed">

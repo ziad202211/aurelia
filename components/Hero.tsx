@@ -49,16 +49,25 @@ export default function Hero() {
       <div className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-10 pt-36 pb-12 sm:pt-44 sm:pb-14 md:pt-32 md:pb-28">
         <div className="max-w-xl">
           {/* Stacked Bold Display Headline */}
-          <h1 className="font-owners font-bold uppercase tracking-tight leading-[0.95] text-[#F2EFE9]">
+          <h1 className="font-owners font-bold uppercase tracking-tight leading-[1.05] md:leading-[0.98] text-[#F2EFE9]">
             <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem]">
               {t.home.hero.line1}
             </span>
-            <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1">
-              {t.home.hero.line2}
-            </span>
-            <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1 text-[#B8D5E0]">
-              {t.home.hero.line3}
-            </span>
+            {isRtl ? (
+              <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-4 sm:mt-5 whitespace-nowrap">
+                <span>{t.home.hero.line2}</span>{" "}
+                <span className="text-[#B8D5E0]">{t.home.hero.line3}</span>
+              </span>
+            ) : (
+              <>
+                <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1">
+                  {t.home.hero.line2}
+                </span>
+                <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1 text-[#B8D5E0]">
+                  {t.home.hero.line3}
+                </span>
+              </>
+            )}
           </h1>
 
           {/* Concise Subheadline */}

@@ -32,7 +32,7 @@ export default function ServicesCarouselSection() {
     <section className="flex flex-col lg:flex-row w-full bg-[#E3DED6] text-[#1C1C1C] overflow-hidden relative">
       {/* Left Sticky Text Panel */}
       <div className="w-full lg:w-[40%] px-5 py-14 sm:p-10 md:p-14 lg:p-20 flex flex-col justify-center lg:sticky lg:top-0 lg:h-screen z-20 bg-[#E3DED6]">
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.05] mb-5 md:mb-6 text-[#1C1C1C]">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.12] rtl:leading-[1.45] mb-5 md:mb-6 text-[#1C1C1C]">
           {t.home.servicesCarousel.heading}
         </h2>
 

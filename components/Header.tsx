@@ -38,11 +38,11 @@ export default function Header({ theme = "dark" }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between px-4 md:px-10 transition-all duration-500 ease-in-out ${
+        className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between px-4 md:px-10 transition-[background-color,color,padding,opacity,box-shadow] duration-500 ease-in-out ${
           isMenuOpen ? "opacity-0 pointer-events-none" : "opacity-100"
         } ${
           isScrolled
-            ? "bg-[#0d0a08]/95 text-[#F2EFE9] backdrop-blur-md border-b border-white/10 shadow-2xl py-3 md:py-4"
+            ? "bg-[#0d0a08]/95 text-[#F2EFE9] backdrop-blur-md shadow-2xl py-3 md:py-4"
             : isLightTop
               ? "bg-[#F2EFE9]/90 text-[#1C1C1C] backdrop-blur-md py-4 md:py-6"
               : "bg-gradient-to-b from-black/70 via-black/30 to-transparent text-[#F2EFE9] py-4 md:py-6"

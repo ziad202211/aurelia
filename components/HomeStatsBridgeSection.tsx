@@ -13,7 +13,7 @@ export default function HomeStatsBridgeSection() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-8">
-            <h2 className="font-owners font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.12] tracking-tight text-[#1C1C1C]">
+            <h2 className="font-owners font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.15] rtl:leading-[1.45] tracking-tight text-[#1C1C1C]">
               {t.about.quote}
             </h2>
           </div>

@@ -47,17 +47,17 @@ function getLocaleSnapshot(): Locale {
   } catch {
     // Ignore storage access errors
   }
-  return "en";
+  return "ar";
 }
 
 function getServerLocaleSnapshot(): Locale {
-  return "en";
+  return "ar";
 }
 
 const LocaleContext = createContext<LocaleContextValue>({
-  locale: "en",
-  dir: "ltr",
-  t: enMessages,
+  locale: "ar",
+  dir: "rtl",
+  t: arMessages,
   setLocale: () => {},
   toggleLocale: () => {},
   introKey: 0,
