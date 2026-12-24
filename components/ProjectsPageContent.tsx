@@ -173,8 +173,8 @@ export default function ProjectsPageContent() {
 
             {/* Right Column: Stats Row + Architectural Photo + Overlapping Primary Blue Sector Cards */}
             <div className="lg:col-span-8 flex flex-col gap-5 sm:gap-6">
-              {/* 4 Stats Row aligned above the Hero Photo */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:ms-6">
+              {/* 4 Stats Row: below image & cards on mobile, above hero photo on desktop */}
+              <div className="order-2 lg:order-1 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 lg:pt-0 lg:ms-6">
                 {t.projects.stats.map((stat, idx) => (
                   <div key={idx} className="flex flex-col gap-0.5">
                     <span className="font-owners font-bold text-2xl sm:text-3xl text-[#1A4EA2] leading-none">
@@ -187,7 +187,7 @@ export default function ProjectsPageContent() {
                 ))}
               </div>
 
-              <div className="relative">
+              <div className="order-1 lg:order-2 relative">
                 {/* Hero Photo */}
                 <div className="relative w-full lg:w-[calc(100%-1.5rem)] h-[240px] sm:h-[340px] lg:h-[420px] lg:ms-6 overflow-hidden bg-[#1C1C1C]">
                   <Image
