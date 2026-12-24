@@ -44,12 +44,12 @@ export default function CallToAction() {
   return (
     <section
       ref={containerRef}
-      className="relative h-[220vh] w-full bg-[#1C1C1C] text-[#F2EFE9] z-50"
+      className="relative h-[180vh] md:h-[220vh] w-full bg-[#1C1C1C] text-[#F2EFE9] z-50"
     >
-      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+      <div className="sticky top-0 h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden">
         {/* Background Image Strip */}
         <div
-          className="absolute z-0 w-full md:w-[38%] lg:w-[28%] h-[60vh] md:h-[58vh] -translate-y-4 md:-translate-y-5 flex items-center justify-center overflow-hidden"
+          className="absolute z-0 w-[86%] sm:w-[60%] md:w-[38%] lg:w-[28%] h-[52vh] md:h-[58vh] -translate-y-4 md:-translate-y-5 flex items-center justify-center overflow-hidden"
           style={{ clipPath: imageClipPath }}
         >
           <Image
@@ -64,8 +64,8 @@ export default function CallToAction() {
         </div>
 
         {/* Animated Text Container */}
-        <div className="relative z-10 max-w-5xl px-6 text-center -translate-y-4 md:-translate-y-5">
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight tracking-tight uppercase">
+        <div className="relative z-10 max-w-5xl px-5 sm:px-6 text-center -translate-y-4 md:-translate-y-5">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight tracking-tight uppercase">
             {words.map((word, i) => {
               const wordStart = 0.15 + (i / words.length) * 0.55;
               const wordEnd = wordStart + 0.12;

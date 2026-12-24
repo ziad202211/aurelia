@@ -10,7 +10,7 @@ export default function Hero() {
   const isRtl = locale === "ar";
 
   return (
-    <section className="relative min-h-screen w-full flex items-end md:items-center overflow-hidden bg-[#0d0a08] text-[#F2EFE9]">
+    <section className="relative min-h-[100svh] w-full flex items-end md:items-center overflow-hidden bg-[#0d0a08] text-[#F2EFE9]">
       {/* Studio Centerpiece Background Image (Mirrored in RTL so dark space stays behind text) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
@@ -46,17 +46,17 @@ export default function Hero() {
       </div>
 
       {/* Main Content (Start Side) */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-10 pt-44 pb-14 md:pt-32 md:pb-28">
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-10 pt-36 pb-12 sm:pt-44 sm:pb-14 md:pt-32 md:pb-28">
         <div className="max-w-xl">
           {/* Stacked Bold Display Headline */}
           <h1 className="font-owners font-bold uppercase tracking-tight leading-[0.95] text-[#F2EFE9]">
-            <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem]">
+            <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem]">
               {t.home.hero.line1}
             </span>
-            <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1">
+            <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1">
               {t.home.hero.line2}
             </span>
-            <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1 text-[#B8D5E0]">
+            <span className="block text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] mt-1 text-[#B8D5E0]">
               {t.home.hero.line3}
             </span>
           </h1>

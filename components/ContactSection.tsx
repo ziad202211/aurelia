@@ -31,8 +31,8 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
       id="contact"
       className={`relative w-full overflow-hidden bg-[#0d0a08] text-[#F2EFE9] flex items-center ${
         isPage
-          ? "min-h-screen pt-32 pb-20 md:pt-36 md:pb-24"
-          : "py-24 md:py-32"
+          ? "min-h-[100svh] pt-28 pb-16 md:pt-36 md:pb-24"
+          : "py-16 md:py-28"
       }`}
     >
       {/* Background Image */}
@@ -46,11 +46,11 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a08]/80 via-[#0d0a08]/65 to-[#0d0a08]/75" />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Massive Heading & Direct Contact Details */}
           <div className="lg:col-span-6 flex flex-col">
-            <h1 className="font-owners font-extrabold uppercase tracking-tight text-[#F2EFE9] leading-[0.88] text-6xl sm:text-7xl lg:text-[6.25rem] xl:text-[7rem]">
+            <h1 className="font-owners font-extrabold uppercase tracking-tight text-[#F2EFE9] leading-[0.9] text-4xl sm:text-6xl lg:text-[5.75rem] xl:text-[6.75rem]">
               {locale === "en" ? (
                 <>
                   <span className="block">GET IN</span>
@@ -61,12 +61,12 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
               )}
             </h1>
 
-            <p className="mt-8 mb-14 text-base md:text-lg text-[#E3DED6]/80 font-normal">
+            <p className="mt-5 mb-8 md:mt-8 md:mb-12 text-sm sm:text-base md:text-lg text-[#E3DED6]/80 font-normal">
               {formCopy.subtitle}
             </p>
 
             {/* Address */}
-            <div className="mb-10">
+            <div className="mb-8 md:mb-10">
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#747F89] mb-2.5">
                 {t.contactInfo.addressLabel}
               </h2>
@@ -110,7 +110,7 @@ export default function ContactSection({ variant = "home" }: ContactSectionProps
 
           {/* Right Column: Frosted Transparent Underline Form */}
           <div className="lg:col-span-6 flex lg:justify-end">
-            <div className="w-full max-w-[460px] border border-white/15 bg-[#0d0a08]/45 backdrop-blur-md p-7 sm:p-9">
+            <div className="w-full max-w-[460px] border border-white/15 bg-[#0d0a08]/45 backdrop-blur-md p-6 sm:p-9">
               {submitted ? (
                 <div className="py-10 text-center flex flex-col items-center gap-5">
                   <div className="h-14 w-14 bg-[#1A4EA2] flex items-center justify-center text-white">

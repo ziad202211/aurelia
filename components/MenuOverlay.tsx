@@ -41,7 +41,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       href: "/services",
       name: t.nav.services,
       img1: "/images/services.avif",
-      img2: "/services/service_4.jpg",
+      img2: "/services/service_4.png",
     },
     {
       key: "projects",
@@ -140,7 +140,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       </header>
 
       {/* Menu Content */}
-      <div className="flex-1 flex flex-col lg:flex-row w-full max-w-[1400px] mx-auto px-6 md:px-10 py-10 gap-10">
+      <div className="flex-1 flex flex-col lg:flex-row w-full max-w-[1400px] mx-auto px-5 sm:px-6 md:px-10 py-6 sm:py-10 gap-8 lg:gap-10">
         {/* Image Preview Stack */}
         <div className="hidden lg:flex w-[34%] relative items-center justify-center">
           <div className="relative w-full aspect-[4/5] max-h-[60vh]">
@@ -177,7 +177,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               <Link
                 href={item.href}
                 onClick={onClose}
-                className="menu-link-item block text-4xl sm:text-5xl lg:text-6xl font-display font-semibold uppercase tracking-tight text-[#1C1C1C] transition-colors duration-300"
+                className="menu-link-item block text-3xl sm:text-5xl lg:text-6xl font-display font-semibold uppercase tracking-tight text-[#1C1C1C] transition-colors duration-300"
                 style={{
                   transitionDelay: isOpen ? `${0.2 + index * 0.05}s` : "0s",
                 }}

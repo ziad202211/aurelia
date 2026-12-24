@@ -11,13 +11,13 @@ export default function FeaturedProjectsSection() {
   return (
     <section
       id="featured-projects"
-      className="relative w-full bg-[#F2EFE9] text-[#1C1C1C] py-20 md:py-32 px-6 md:px-10 overflow-hidden"
+      className="relative w-full bg-[#F2EFE9] text-[#1C1C1C] py-16 md:py-28 px-5 sm:px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Top Editorial Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 md:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10 md:mb-18">
           <div className="lg:col-span-7">
-            <h2 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight uppercase">
+            <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight uppercase">
               <span className="block text-[#1C1C1C]">{t.home.featured.part1}</span>
               <span className="block text-[#1A4EA2]">{t.home.featured.part2}</span>
             </h2>
@@ -46,7 +46,7 @@ export default function FeaturedProjectsSection() {
             href="/projects"
             className="group block relative overflow-hidden bg-[#1C1C1C] shadow-2xl"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div className="relative aspect-[4/4] sm:aspect-[4/5] w-full overflow-hidden">
               <Image
                 src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/a9a183193875081.65f2d4699804e.jpg"
                 alt={t.home.featured.leftCaption}
@@ -76,7 +76,7 @@ export default function FeaturedProjectsSection() {
             href="/projects"
             className="group block relative overflow-hidden bg-[#1C1C1C] shadow-2xl md:mt-16"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div className="relative aspect-[4/4] sm:aspect-[4/5] w-full overflow-hidden">
               <Image
                 src="https://aboutmsr.com/wp-content/uploads/2024/08/1111111-31.jpg"
                 alt={t.home.featured.rightCaption}

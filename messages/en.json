@@ -237,7 +237,27 @@
   },
   "projects": {
     "heroTitle": "OUR PROJECTS",
+    "heroHeadingLine1": "Foundation of Excellence",
+    "heroHeadingLine2": "Structure of Strength",
     "heroSubtitle": "A showcase of our most prestigious and challenging projects in construction, infrastructure, and real estate development.",
+    "startProject": "Start a Project",
+    "pillars": [
+      {
+        "category": "contracting",
+        "title": "Contracting & Supplies",
+        "description": "Residential, commercial, and institutional construction delivered with precision and rigorous quality control."
+      },
+      {
+        "category": "real_estate",
+        "title": "Real Estate Development",
+        "description": "Integrated residential communities engineered to provide lasting architectural value and better living."
+      },
+      {
+        "category": "supply",
+        "title": "Concrete & Material Supply",
+        "description": "High-capacity ready-mix concrete supply through Al-Saqr Mix plants backed by on-site testing labs."
+      }
+    ],
     "stats": [
       { "value": "10+", "label": "Years Experience" },
       { "value": "150+", "label": "Projects Completed" },

@@ -15,7 +15,7 @@ export default function ServicesPageContent() {
       <Header />
 
       {/* 1. Hero Section */}
-      <section className="relative h-[70vh] min-h-[480px] w-full flex items-end overflow-hidden">
+      <section className="relative h-[58svh] min-h-[380px] sm:h-[70svh] sm:min-h-[480px] w-full flex items-end overflow-hidden">
         <Image
           src="/images/services.avif"
           alt={t.services.heroTitle}
@@ -26,22 +26,22 @@ export default function ServicesPageContent() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-[#0d0a08]/60 to-[#0d0a08]/40" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 pb-16 md:pb-24 pt-32">
-          <h1 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[#F2EFE9] mb-5">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-10 pb-12 md:pb-24 pt-28">
+          <h1 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[#F2EFE9] mb-4 md:mb-5">
             {t.services.heroTitle}
           </h1>
-          <p className="text-base md:text-xl text-[#E3DED6]/90 max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-base md:text-xl text-[#E3DED6]/90 max-w-3xl leading-relaxed">
             {t.services.heroSubtitle}
           </p>
         </div>
       </section>
 
       {/* 2. Core Services Grid (8 Services) */}
-      <section className="w-full bg-[#F2EFE9] text-[#1C1C1C] py-20 md:py-28 px-6 md:px-10">
+      <section className="w-full bg-[#F2EFE9] text-[#1C1C1C] py-16 md:py-28 px-5 sm:px-6 md:px-10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
             <div>
-              <h2 className="font-display font-bold text-4xl sm:text-5xl text-[#1C1C1C]">
+              <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#1C1C1C]">
                 {t.services.coreHeading}
               </h2>
             </div>
@@ -80,10 +80,10 @@ export default function ServicesPageContent() {
       </section>
 
       {/* 3. Plant Equipment Section */}
-      <section className="w-full bg-[#1C1C1C] text-[#F2EFE9] py-20 md:py-28 px-6 md:px-10 border-t border-white/10">
+      <section className="w-full bg-[#1C1C1C] text-[#F2EFE9] py-16 md:py-28 px-5 sm:px-6 md:px-10 border-t border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-14">
-            <h2 className="font-display font-bold text-4xl sm:text-5xl text-[#F2EFE9] mb-4">
+          <div className="max-w-3xl mb-10 md:mb-14">
+            <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#F2EFE9] mb-4">
               {t.services.plant.heading}
             </h2>
             <p className="text-base md:text-lg text-[#E3DED6]/80 leading-relaxed">
@@ -119,10 +119,10 @@ export default function ServicesPageContent() {
       </section>
 
       {/* 4. Quality Policy Section */}
-      <section className="w-full bg-[#E3DED6] text-[#1C1C1C] py-20 md:py-28 px-6 md:px-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section className="w-full bg-[#E3DED6] text-[#1C1C1C] py-16 md:py-28 px-5 sm:px-6 md:px-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <h2 className="font-display font-bold text-4xl sm:text-5xl text-[#1C1C1C] mb-5">
+            <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#1C1C1C] mb-4 md:mb-5">
               {t.services.qualityPolicy.heading}
             </h2>
             <p className="text-base md:text-lg text-[#1C1C1C]/75 leading-relaxed mb-8">
@@ -143,12 +143,12 @@ export default function ServicesPageContent() {
             {t.services.qualityPolicy.items.map((policy, idx) => (
               <div
                 key={idx}
-                className="bg-[#F2EFE9] border border-[#1C1C1C]/10 p-6 md:p-8 flex items-start gap-5 shadow-sm"
+                className="bg-[#F2EFE9] border border-[#1C1C1C]/10 p-5 md:p-8 flex items-start gap-4 md:gap-5 shadow-sm"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#1A4EA2] text-sm font-bold text-white">
+                <span className="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center bg-[#1A4EA2] text-xs md:text-sm font-bold text-white">
                   0{idx + 1}
                 </span>
-                <p className="text-base md:text-lg text-[#1C1C1C] leading-relaxed pt-1">
+                <p className="text-sm sm:text-base md:text-lg text-[#1C1C1C] leading-relaxed pt-0.5 md:pt-1">
                   {policy}
                 </p>
               </div>
@@ -158,7 +158,7 @@ export default function ServicesPageContent() {
       </section>
 
       {/* 5. Laboratory Equipment Section */}
-      <section className="w-full bg-[#0d0a08] text-[#F2EFE9] py-20 md:py-28 px-6 md:px-10">
+      <section className="w-full bg-[#0d0a08] text-[#F2EFE9] py-16 md:py-28 px-5 sm:px-6 md:px-10">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-14">
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F2EFE9] mb-4">

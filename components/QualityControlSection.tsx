@@ -9,7 +9,7 @@ export default function QualityControlSection() {
   const { t } = useLocale();
 
   return (
-    <section className="relative w-full min-h-[85vh] md:min-h-[95vh] flex items-end overflow-hidden bg-[#0d0a08]">
+    <section className="relative w-full min-h-[70svh] md:min-h-[90svh] flex items-end overflow-hidden bg-[#0d0a08]">
       {/* Full-bleed Tall Image */}
       <Image
         src="/services/service_8.png"
@@ -21,13 +21,13 @@ export default function QualityControlSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-[#0d0a08]/55 to-[#0d0a08]/25" />
 
       {/* Overlay Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 py-20 md:py-28">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-10 py-14 md:py-28">
         <div className="max-w-3xl">
-          <h2 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F2EFE9] leading-[1.05] mb-6">
+          <h2 className="font-display font-bold text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F2EFE9] leading-[1.05] mb-5 md:mb-6">
             {t.home.qualityControl.title}
           </h2>
 
-          <p className="text-base md:text-xl text-[#E3DED6]/90 leading-relaxed mb-10 max-w-2xl">
+          <p className="text-sm sm:text-base md:text-xl text-[#E3DED6]/90 leading-relaxed mb-8 md:mb-10 max-w-2xl">
             {t.home.qualityControl.description}
           </p>
 

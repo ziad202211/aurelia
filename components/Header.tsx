@@ -7,11 +7,16 @@ import { useState, useEffect } from "react";
 import { useLocale } from "@/lib/i18n";
 import MenuOverlay from "./MenuOverlay";
 
-export default function Header() {
+interface HeaderProps {
+  theme?: "dark" | "light";
+}
+
+export default function Header({ theme = "dark" }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const { locale, toggleLocale, t } = useLocale();
+  const isLightTop = theme === "light" && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,12 +38,14 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between px-4 md:px-10 text-[#F2EFE9] transition-all duration-500 ease-in-out ${
+        className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between px-4 md:px-10 transition-all duration-500 ease-in-out ${
           isMenuOpen ? "opacity-0 pointer-events-none" : "opacity-100"
         } ${
           isScrolled
-            ? "bg-[#0d0a08]/95 backdrop-blur-md border-b border-white/10 shadow-2xl py-3 md:py-4"
-            : "bg-gradient-to-b from-black/70 via-black/30 to-transparent py-4 md:py-6"
+            ? "bg-[#0d0a08]/95 text-[#F2EFE9] backdrop-blur-md border-b border-white/10 shadow-2xl py-3 md:py-4"
+            : isLightTop
+              ? "bg-[#F2EFE9]/90 text-[#1C1C1C] backdrop-blur-md py-4 md:py-6"
+              : "bg-gradient-to-b from-black/70 via-black/30 to-transparent text-[#F2EFE9] py-4 md:py-6"
         }`}
       >
         {/* Start Navigation */}
@@ -51,8 +58,12 @@ export default function Header() {
                 href={link.href}
                 className={`relative py-1 transition-colors ${
                   active
-                    ? "text-[#B8D5E0]"
-                    : "text-[#F2EFE9]/90 hover:text-[#B8D5E0]"
+                    ? isLightTop
+                      ? "text-[#1A4EA2] font-semibold"
+                      : "text-[#B8D5E0]"
+                    : isLightTop
+                      ? "text-[#1C1C1C]/85 hover:text-[#1A4EA2]"
+                      : "text-[#F2EFE9]/90 hover:text-[#B8D5E0]"
                 }`}
               >
                 {link.label}
@@ -69,7 +80,11 @@ export default function Header() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="border border-white/20 bg-white/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#F2EFE9] transition-colors hover:border-[#B8D5E0] hover:bg-[#1A4EA2] cursor-pointer"
+            className={`border px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest transition-colors cursor-pointer ${
+              isLightTop
+                ? "border-[#1C1C1C]/25 bg-transparent text-[#1C1C1C] hover:border-[#1A4EA2] hover:bg-[#1A4EA2] hover:text-white"
+                : "border-white/20 bg-white/5 text-[#F2EFE9] hover:border-[#B8D5E0] hover:bg-[#1A4EA2]"
+            }`}
             aria-label="Toggle language"
           >
             {locale === "en" ? "العربية" : "EN"}
@@ -89,7 +104,9 @@ export default function Header() {
             height={1485}
             priority
             style={{ width: "auto" }}
-            className="h-9 md:h-11 object-contain"
+            className={`h-7 sm:h-9 md:h-11 object-contain transition-all ${
+              isLightTop ? "brightness-0" : ""
+            }`}
           />
         </Link>
 
@@ -99,8 +116,12 @@ export default function Header() {
             href="/contact"
             className={`hidden sm:block transition-colors ${
               pathname === "/contact"
-                ? "text-[#B8D5E0]"
-                : "text-[#F2EFE9]/90 hover:text-[#B8D5E0]"
+                ? isLightTop
+                  ? "text-[#1A4EA2]"
+                  : "text-[#B8D5E0]"
+                : isLightTop
+                  ? "text-[#1C1C1C]/85 hover:text-[#1A4EA2]"
+                  : "text-[#F2EFE9]/90 hover:text-[#B8D5E0]"
             }`}
           >
             {t.nav.contact}
@@ -109,7 +130,11 @@ export default function Header() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="hidden lg:inline-flex items-center justify-center border border-white/20 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#F2EFE9] transition-colors hover:border-[#B8D5E0] hover:bg-[#1A4EA2] cursor-pointer"
+            className={`hidden lg:inline-flex items-center justify-center border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest transition-colors cursor-pointer ${
+              isLightTop
+                ? "border-[#1C1C1C]/25 bg-transparent text-[#1C1C1C] hover:border-[#1A4EA2] hover:bg-[#1A4EA2] hover:text-white"
+                : "border-white/20 bg-white/5 text-[#F2EFE9] hover:border-[#B8D5E0] hover:bg-[#1A4EA2]"
+            }`}
             aria-label="Switch language"
           >
             {locale === "en" ? "العربية" : "EN"}
@@ -119,11 +144,23 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
-            className="flex items-center gap-2.5 md:gap-3 bg-[#F2EFE9] text-[#1C1C1C] px-3.5 py-2 md:px-4.5 md:py-2 hover:bg-[#B8D5E0] transition-colors shadow-lg cursor-pointer"
+            className={`flex items-center gap-2 sm:gap-2.5 md:gap-3 px-3 py-1.5 sm:px-3.5 sm:py-2 md:px-4.5 md:py-2 transition-colors shadow-lg cursor-pointer ${
+              isLightTop
+                ? "bg-[#1C1C1C] text-[#F2EFE9] hover:bg-[#1A4EA2]"
+                : "bg-[#F2EFE9] text-[#1C1C1C] hover:bg-[#B8D5E0]"
+            }`}
           >
             <div className="flex flex-col gap-[3px] w-3 pointer-events-none">
-              <span className="h-[2px] w-full bg-[#1C1C1C]" />
-              <span className="h-[2px] w-2 bg-[#1A4EA2]" />
+              <span
+                className={`h-[2px] w-full ${
+                  isLightTop ? "bg-[#F2EFE9]" : "bg-[#1C1C1C]"
+                }`}
+              />
+              <span
+                className={`h-[2px] w-2 ${
+                  isLightTop ? "bg-[#B8D5E0]" : "bg-[#1A4EA2]"
+                }`}
+              />
             </div>
             <span className="text-[10px] font-bold tracking-widest">
               {t.nav.menu}
